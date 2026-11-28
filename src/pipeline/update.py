@@ -114,6 +114,13 @@ def main(skip_download: bool = False):
     from src.backtest import returns
     step("stock outcomes", returns.main)
 
+    from src.pipeline import fdic
+    from src.model import banks as bank_model
+    step("FDIC call reports", fdic.download)
+    step("FDIC tables", with_con(fdic.build))
+    step("link SEC banks to FDIC banks", with_con(fdic.link_sec))
+    step("bank stress checks + test", bank_model.main)
+
     from src.web.build import build
     step("build site", build)
 

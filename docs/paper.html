@@ -18,11 +18,11 @@ h2:first-of-type { margin-top: 6pt; }
 </style></head><body><h1>Can public filings warn of bankruptcy? An out-of-sample test of classic forensic scores and a machine-learning composite, 2016-2023</h1>
 <p>Mahir, Faultline project (draft, November 2026). Built with AI-assisted development.</p>
 <h2>Abstract</h2>
-<p>The Altman Z-Score, Piotroski F-Score and Beneish M-Score are taught in accounting and finance courses as early-warning tools, but they are rarely tested on the full set of US companies with the failures included and with only the information that was public at the time. I build a point-in-time panel of 116,121 company-years from SEC XBRL filings (15,686 companies, 10,349 of which later stopped filing) and test the scores against 1,134 companies' bankruptcy filings (after reading every filing to drop mis-tagged ones) and 2,904 companies' restatement notices. Altman's distress zone caught 84% of bankruptcies 12 to 24 months ahead but flagged about half of all company-years. A gradient-boosted model using the same ingredients plus size, profitability, filing behaviour and warning phrases in the 10-K text, trained only on outcomes known before each test year, raised the ranking accuracy (AUC) for bankruptcy within two years from 0.71 to 0.85 on 25,195 unseen company-years from 2016 to 2023, also ahead of the Ohlson O-Score (0.72) and Zmijewski score (0.74). Flagging the riskiest 10% of companies caught 52% of bankruptcies, against 13% for the lowest Altman scores. The model beat Altman in every test year and every size group. Scoring each 10-Q as well, with trailing-twelve-month numbers, raised the AUC at 10-Q dates from 0.81 to 0.82 and warned 61 more of 464 later-bankrupt companies, with about the same lead time. Restatements were much harder to predict: the Beneish M-Score's ranking was close to random (AUC 0.52) and the model reached 0.74. Fraud later charged by the SEC was harder still: trained only on cases already announced, a model reached an AUC of 0.63 against 0.58 for Beneish.</p>
+<p>The Altman Z-Score, Piotroski F-Score and Beneish M-Score are taught in accounting and finance courses as early-warning tools, but they are rarely tested on the full set of US companies with the failures included and with only the information that was public at the time. I build a point-in-time panel of 116,121 company-years from SEC XBRL filings (15,686 companies, 10,349 of which later stopped filing) and test the scores against 1,134 companies' bankruptcy filings (after reading every filing to drop mis-tagged ones) and 2,904 companies' restatement notices. Altman's distress zone caught 84% of bankruptcies 12 to 24 months ahead but flagged about half of all company-years. A gradient-boosted model using the same ingredients plus size, profitability, filing behaviour and warning phrases in the 10-K text, trained only on outcomes known before each test year, raised the ranking accuracy (AUC) for bankruptcy within two years from 0.71 to 0.85 on 25,195 unseen company-years from 2016 to 2023, also ahead of the Ohlson O-Score (0.72) and Zmijewski score (0.74). Flagging the riskiest 10% of companies caught 52% of bankruptcies, against 13% for the lowest Altman scores. The model beat Altman in every test year and every size group. Scoring each 10-Q as well, with trailing-twelve-month numbers, raised the AUC at 10-Q dates from 0.81 to 0.82 and warned 61 more of 464 later-bankrupt companies, with about the same lead time. Restatements were much harder to predict: the Beneish M-Score's ranking was close to random (AUC 0.52) and the model reached 0.74. Fraud later charged by the SEC was harder still: trained only on cases already announced, a model reached an AUC of 0.63 against 0.58 for Beneish. For banks, a five-ratio stress index fixed before testing ranked 563 US bank failures since 2006 with an AUC of 0.92 a year ahead; the Texas ratio alone did better overall (0.95) but missed the 2023 failures of Silicon Valley Bank, Signature Bank and First Republic, which the index caught.</p>
 <h2>1. Introduction</h2>
 <p>Altman (1968) built the Z-Score from 66 manufacturing firms. Beneish (1999) built the M-Score from 74 companies caught manipulating earnings. Piotroski (2000) built the F-Score to separate strong and weak value stocks. All three are still used, and all three were fitted on small samples from decades ago.</p>
 <p>Two problems make it hard to know how well they work today. The first is survivorship bias: lists of current companies leave out the ones that failed, which are exactly the cases a warning score should catch. The second is look-ahead bias: databases often store numbers as later corrected, not as first reported, so a test can accidentally use information nobody had at the time.</p>
-<p>This study avoids both. It asks seven questions:</p>
+<p>This study avoids both. It asks eight questions:</p>
 <ol>
 <li>How often did the classic scores flag bankruptcies and restatements in advance, and how many false alarms did they raise?</li>
 <li>Do warning events (auditor changes, late filings, amended reports) add information beyond the financial statements?</li>
@@ -31,6 +31,7 @@ h2:first-of-type { margin-top: 6pt; }
 <li>Does the wording of the 10-K add warning signal beyond the numbers?</li>
 <li>Can the same data flag the accounting fraud that the SEC later charged?</li>
 <li>Do quarterly reports (10-Qs) warn earlier or better than waiting for the next 10-K?</li>
+<li>Banks are excluded from the classic scores. Can a transparent check built from bank data flag bank failures, including the 2023 runs?</li>
 </ol>
 <h2>2. Data</h2>
 <p><strong>Companies.</strong> SEC's bulk submissions file lists every entity that has filed with the SEC. I keep entities with at least one 10-K filed since 2009 and drop asset-backed trusts (SIC 6189), blank-check companies (SIC 6770) and entities with no industry code. This leaves 15,686 companies. Of these, 10,349 had not filed a 10-K in the 18 months before November 2026, meaning they failed, were acquired or went private.</p>
@@ -152,6 +153,43 @@ h2:first-of-type { margin-top: 6pt; }
 </tbody>
 </table>
 <p>The gain is small when the 10-K is recent (0.805 vs 0.807 under four months) and grows as it ages. The 10-Q score mostly warns more companies rather than warning earlier. The website now shows each company's latest 10-Q score next to its 10-K score.</p>
+<p><strong>Banks (question 8).</strong> Bank holding companies file 10-Ks, but only 11 of 78 failed SEC-filing banks had machine-readable 10-K data in the two years before failing, because most failed in 2010-2011. So I use the quarterly call reports that every insured US bank files with the FDIC (559,052 bank-quarters from 9,828 banks, 2005-2026), treated as public 60 days after each quarter ends, and the FDIC's list of failed banks. Before looking at any results I fixed a Bank Stress Index: the average of five percentiles, each computed against all bank reports of the previous 365 days: the Texas ratio (noncurrent loans plus foreclosed real estate over tangible equity plus loan-loss reserves), held-to-maturity bond losses over tangible equity, tangible capital, return on assets, and the share of deposits above the insurance limit. No weights are learned from failures. On 513,225 reports and 563 failures since 2006:</p>
+<table>
+<thead>
+<tr>
+<th>Failure within 12 months</th>
+<th>AUC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bank Stress Index (five checks)</td>
+<td>0.92</td>
+</tr>
+<tr>
+<td>Texas ratio alone</td>
+<td>0.95</td>
+</tr>
+<tr>
+<td>Tangible capital alone</td>
+<td>0.92</td>
+</tr>
+<tr>
+<td>Return on assets alone</td>
+<td>0.92</td>
+</tr>
+<tr>
+<td>Bond losses alone</td>
+<td>0.47</td>
+</tr>
+<tr>
+<td>Uninsured deposits alone</td>
+<td>0.34</td>
+</tr>
+</tbody>
+</table>
+<p>The index's most stressed 10% of reports held 84% of the reports followed by a failure within a year (0.87 AUC at 24 months). Two of the five checks did not predict failures at all, and the classic Texas ratio beat the index, because 475 of the failures came in 2008-2011 from bad loans at small banks, which had few uninsured deposits. But the 2023 failures were different: Silicon Valley Bank, Signature Bank and First Republic had almost no bad loans (Texas-ratio percentiles 30-36) and failed after deposit runs. The index put them at the 88th to 92nd percentile at their last reports, because their bond losses (100% of tangible equity at SVB) and uninsured deposits (86% at SVB) were higher than at 99% of banks. For banks over $10 billion since 2012, the index reached an AUC of 0.83 and the Texas ratio 0.15, worse than chance.</p>
+<p>Ranking named banks fairly proved harder than ranking failures. Against all banks, big healthy banks sit high just for being big (the median bank over $10 billion is at the 82nd percentile). Against banks of similar size (AUC 0.89), the three 2023 failures fall to the 54th-65th percentile, because many large banks had bond losses and uninsured deposits in late 2022. Since neither ranking is fair to print next to a named bank, and an alarm about a bank can itself cause a run, the website shows each bank's five checks as facts with classic warning lines and keeps the combined index as a research result.</p>
 <p><strong>Stock outcomes.</strong> Free daily prices for companies that no longer trade are not available, so I approximate returns with the public float on 10-K cover pages: the change from the float reported in the year t+1 10-K to the one in the year t+2 10-K, a window that starts after the year-t score was public. Bankruptcies count as -100%, companies that stopped filing without a change of control as -50%, and buyouts are left out. For companies with at least $10 million of public float (2016-2022), Faultline's riskiest 10% had a median change of -12.4% against +2.4% for its safest half; 32.0% lost half their value or more against 11.2%, and 10.1% were wiped out against 1.0%. The average was not lower (about +20% vs +15% with single returns capped at +300%), because a few flagged stocks rose enormously and share issues raise market value. The median gap held in 5 of 7 years; 2020, a broad rebound year, was the clear exception, and 2017 a small one.</p>
 <p><strong>Example.</strong> Sears Holdings entered Altman's distress zone with its 10-K filed in March 2015 and stayed there until its last 10-K in March 2018, when Faultline ranked it riskier than 97% of 10-Ks filed in the year before. It filed for bankruptcy in October 2018.</p>
 <h2>5. Robustness</h2>
@@ -165,10 +203,11 @@ h2:first-of-type { margin-top: 6pt; }
 <li>Public float leaves out insider shares, so Altman's market-value ratio is understated for closely held companies.</li>
 <li>One model setting was used without tuning.</li>
 <li>Fraud labels come from matching names, so cases that charge only executives, or name a company in a way that does not match its SEC name, are missed; misstated years are read from text with a rule and can be off by a year.</li>
+<li>Bank results rest mostly on one wave of small-bank failures (2008-2011); only a handful of large banks failed in the test years, and only three by deposit runs. Matching SEC filers to their banks uses names and states and can miss or mislink some.</li>
 <li>These are rankings, not forecasts for single companies, and not investment advice.</li>
 </ul>
 <h2>7. Conclusion</h2>
-<p>When tested on all US filers with the failures included and only the information public at the time, the classic scores do warn, but Altman's original cut-offs flag about half of all companies and Beneish's ranking of restatement risk is close to random. A model that combines the same public data, trained only on the past, ranks bankruptcy risk much better in every year and size group. Flagged companies' stock usually lost value, though a few large winners kept the average up. Simple warning phrases in 10-K text added nothing beyond the numbers. Quarterly reports help: scoring every 10-Q warned more companies, though not earlier. Accounting fraud remains hard to see from public numbers in time: the SEC's own cases arrive years later, and a model that only knows past cases does only a little better than Beneish. The next steps are better price data for a true trading test and reading 10-K text with methods smarter than exact phrases.</p>
+<p>When tested on all US filers with the failures included and only the information public at the time, the classic scores do warn, but Altman's original cut-offs flag about half of all companies and Beneish's ranking of restatement risk is close to random. A model that combines the same public data, trained only on the past, ranks bankruptcy risk much better in every year and size group. Flagged companies' stock usually lost value, though a few large winners kept the average up. Simple warning phrases in 10-K text added nothing beyond the numbers. Quarterly reports help: scoring every 10-Q warned more companies, though not earlier. Accounting fraud remains hard to see from public numbers in time: the SEC's own cases arrive years later, and a model that only knows past cases does only a little better than Beneish. Bank failures need their own measures: the classic Texas ratio still ranks most of them best, but only bond losses and uninsured deposits saw the 2023 runs coming. The next steps are better price data for a true trading test and reading 10-K text with methods smarter than exact phrases.</p>
 <h2>References</h2>
 <ul>
 <li>Altman, E. I. (1968). Financial ratios, discriminant analysis and the prediction of corporate bankruptcy. <em>Journal of Finance</em>, 23(4), 589-609.</li>

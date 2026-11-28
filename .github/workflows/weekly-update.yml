@@ -38,6 +38,7 @@ jobs:
             data/raw/companyfacts
             data/raw/fulltext
             data/raw/aaer
+            data/raw/fdic
           key: companyfacts-${{ github.run_id }}
           restore-keys: companyfacts-
 
@@ -55,6 +56,7 @@ jobs:
             data/raw/companyfacts
             data/raw/fulltext
             data/raw/aaer
+            data/raw/fdic
           key: companyfacts-${{ github.run_id }}
 
       - name: Publish to GitHub Pages

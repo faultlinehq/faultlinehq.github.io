@@ -84,3 +84,8 @@ One entry per decision: what we chose, why, and what we gave up. Newest at the b
 - **What:** the weekly GitHub run creates the digest as a Buttondown draft; switch to auto-send with repo variable `FL_DIGEST_MODE=send`.
 - **Why:** free to 100 subscribers, has an API (Substack has none), takes Markdown. Drafts first so a human checks the first few emails about named companies.
 - **Trade-off:** a manual click each week until auto-send is on. Status is always set explicitly so a provider default can't send by surprise.
+
+## 2026-11-28: Bank checks use FDIC call reports; no single ranking for named banks
+- **What:** five checks per bank from FDIC call reports; combined index only as research; pages show facts + classic lines.
+- **Why:** SEC XBRL data covered only 11 testable failures; FDIC covers all 563. Both ways of ranking a named bank misled in testing (size bias vs. 2023 cases looking ordinary among big banks), and a wrong alarm can start a run.
+- **Trade-off:** no headline number for banks; readers must look at five values.

@@ -19,7 +19,7 @@ CASES = [
     {"slug": "kraft-heinz", "cik": 1637459, "name": "Kraft Heinz", "tag": "Altman's false alarm",
      "lede": "Kraft Heinz has been in the Altman Z-Score's distress zone in every 10-K since 2016 and never came close to bankruptcy. Faultline kept it in the middle."},
     {"slug": "svb", "cik": 719739, "name": "SVB Financial", "tag": "Where scores fail",
-     "lede": "Silicon Valley Bank failed in March 2023. Faultline doesn't score banks, and none of the classic scores would have helped. Here's why."},
+     "lede": "Silicon Valley Bank failed in March 2023. None of the classic company scores would have helped. Its bank's own filings showed the problem, and a bank-specific check would have seen it."},
 ]
 
 
@@ -126,10 +126,17 @@ And 94% of those bonds ($86.0 billion) didn't mature for more than ten years.</p
 <ul><li>For a bank, deposits are liabilities by design, so "liabilities are 90% of assets" is normal, not a warning.</li>
 <li>The Altman, Piotroski and Beneish scores were all built for non-financial companies.</li>
 <li>Bank failures come from risks these ratios don't see: interest-rate risk, uninsured deposits, and how fast depositors can leave.</li></ul>
+<h2>What a bank check would have shown</h2>
+<p>Faultline now checks banks separately, with five facts from each bank's FDIC call report (see <a href="../banks/index.html">bank stress checks</a>).
+Silicon Valley Bank's last report before it failed (December 31, 2022, public about March 1, 2023) showed bond losses equal to 100% of its
+tangible equity and 86% of deposits uninsured: both higher than 99% of US bank reports. It had almost no bad loans, so the classic Texas
+ratio ranked it near the middle. Combining the five checks put it in the most stressed 8% of all US bank reports that year.</p>
+<p>But in testing, no single ranking of named banks was fair: against similar-size banks, SVB ranked only around the 65th percentile,
+because many large banks had bond losses and uninsured deposits in late 2022. So Faultline shows the checks, not one number
+(<a href="../track-record.html#banks">why</a>).</p>
 <h2>The lesson</h2>
 <p>Every model has a boundary. The honest move is to say where it is instead of putting a confident-looking number on a company the
-model doesn't understand. A bank score would need different inputs (unrealized bond losses vs. equity, uninsured deposit share),
-and it would be judged by its own track record.</p>"""
+model doesn't understand. For banks, that meant building different checks and testing them on every US bank failure since 2006.</p>"""
     return ""
 
 

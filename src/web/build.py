@@ -17,6 +17,7 @@ import pandas as pd
 
 from src.config import DB_PATH, ROOT
 from src.web.style import page
+from src.model.banks import LABELS as BANK_LABELS
 from src.web.alerts import KINDS_MAIN, alerts_json, alerts_page, atom, build_alerts, watch_box, week_digest
 
 SITE = ROOT / "site"
@@ -311,6 +312,7 @@ def m_read(m):
 SEARCH_JS = """<script>
 (async()=>{const box=document.getElementById('q'),out=document.getElementById('res');let data=[];
 try{data=await (await fetch('ROOTdata/companies.json')).json()}catch(e){}
+try{data=data.concat(await (await fetch('ROOTdata/banks.json')).json())}catch(e){}
 box.addEventListener('input',()=>{const q=box.value.trim().toLowerCase();out.innerHTML='';if(q.length<2){out.hidden=true;return}
 const hits=data.filter(c=>c.t.toLowerCase()===q||c.t.toLowerCase().split(' | ').includes(q)||c.n.toLowerCase().includes(q)||(c.f||'').toLowerCase().includes(q)).slice(0,12);
 out.hidden=!hits.length;for(const c of hits){const a=document.createElement('a');a.href='ROOTc/'+c.c+'.html';
@@ -400,7 +402,7 @@ draw()})();</script>"""
 
 def screener():
     body = """<section><h1>Screener</h1><p class="dim">Every scored company, using each one's latest 10-K. Click a column to sort. Shows the first 300 matches.
-Or <a href="industry/index.html">browse by industry</a>, or download everything from the <a href="api/index.html">free data API</a>.</p>
+Or <a href="industry/index.html">browse by industry</a>, see the <a href="banks/index.html">bank stress check</a>, or download everything from the <a href="api/index.html">free data API</a>.</p>
 <div class="filters"><label>Name or ticker<input id="f" type="search"></label>
 <label>Industry<select id="sector"><option value="">All</option></select></label>
 <label>Status<select id="status"><option value="">All</option><option value="active" selected>Still filing</option><option value="inactive">Stopped filing</option></select></label>
@@ -416,6 +418,7 @@ Or <a href="industry/index.html">browse by industry</a>, or download everything 
 def track_record(results):
     c, a, rs, tr, de = results["composite"], results["ablation"], results["restatement"], results["classic"], results["distress"]
     fr = results["fraud"]
+    bk = results["banks"]
     qr = results["quarterly"]
     rt = results["returns"]["main_dark_minus_50"]
     names = {"faultline_riskiest_10pct": "Faultline riskiest 10%", "faultline_10_to_20pct": "Faultline next 10%",
@@ -466,6 +469,28 @@ announced so far reached an AUC of {fr['real_time']['faultline_auc']:.2f} and it
 of fraud years. The Beneish M-Score reached {fr['real_time']['beneish']['auc']:.2f} and {fr['real_time']['beneish']['top10']*100:.0f}%.
 With hindsight (every case known today) the model reached {fr['hindsight_cv']['faultline_auc']:.2f}. That is too weak to label named
 companies, so company pages list SEC cases as facts and show no fraud score.</p></section>
+<section id="banks"><h2>Banks</h2><p>Banks are scored separately, from their quarterly FDIC call reports, with a stress index fixed
+before testing: the average of five percentiles (Texas ratio, held-to-maturity bond losses vs. equity, tangible capital, return on
+assets, uninsured deposit share). Tested on {bk['all_12m']['bank_quarters']:,} bank reports since 2006 and {bk['all_12m']['banks_failed']} bank failures,
+with each report counted only after it was public:</p>
+<div class="tbl"><table><thead><tr><th>Failure within 12 months</th><th>AUC</th></tr></thead><tbody>
+<tr><td><b>Bank Stress Index (all five)</b></td><td class="n">{bk['all_12m']['index_auc']:.2f}</td></tr>
+{"".join(f"<tr><td>{BANK_LABELS[r]} alone</td><td class='n'>{v:.2f}</td></tr>" for r, v in bk['all_12m']['ratio_auc'].items())}
+</tbody></table></div>
+<p>The most stressed 10% of reports held {bk['all_12m']['index_top10']*100:.0f}% of the reports followed by a failure within a year. At their last
+report before closing, {bk['failed_banks_last_report']['in_riskiest_10pct']} of {bk['failed_banks_last_report']['banks']} failed banks were in the most stressed 10%.
+The Texas ratio alone ranks better overall ({bk['all_12m']['ratio_auc']['texas']:.2f}), because most failures (2008-2011) came from bad loans. But it missed
+the 2023 failures: Silicon Valley Bank, Signature Bank and First Republic had almost no bad loans and ranked near the middle on it, while
+the index put all three in the most stressed 12% because of their bond losses and uninsured deposits. Bond losses and uninsured deposits
+did not predict earlier failures (AUC below 0.5): they matter for runs, which were rare before 2023. The index keeps them on purpose.
+For banks over $10 billion since 2012, the index reached an AUC of {bk['since_2012']['by_size']['over $10B']['index_auc']:.2f} and the Texas ratio
+alone {bk['since_2012']['by_size']['over $10B']['texas_auc']:.2f}, worse than a coin flip, because the large failures of that period were runs, not bad loans.</p>
+<p><b>Why bank pages show no single ranking.</b> Ranked against all banks, big healthy banks land near the top just for being big
+(the typical bank over $10 billion sits at the 82nd percentile). Ranked against banks of similar size (an AUC of {bk['all_12m']['peer_index_auc']:.2f}),
+Silicon Valley Bank, Signature and First Republic fall to the 54th-65th percentile, because many large banks had bond losses and uninsured
+deposits in late 2022. Neither version is fair to print next to a named bank, and a wrong alarm about a bank can itself start a run, so
+bank pages show the five checks as facts, with classic warning lines, and the combined index stays a research result.
+<a href="banks/index.html">Bank stress check for every SEC-filing bank</a>.</p></section>
 <section><h2>A wider definition of failure</h2><p>Small companies often stop filing instead of filing for bankruptcy. Counting a company as failed if it filed for bankruptcy or stopped filing without being bought gives {de['distress_exits']:,} events in the test years. Faultline ranked them with an AUC of {de['faultline_auc']:.2f}, against {de['altman_auc']:.2f} for Altman Z.</p></section>
 <section><h2>Limits</h2><p>Only formal bankruptcy filings count, so distressed sales and out-of-court restructurings are scored as misses.
 Companies that simply stop filing are not counted either way. About 40% of bankrupt companies had no score in the warning window,
@@ -517,6 +542,12 @@ reads the text of every bankruptcy-tagged 8-K and drops the ones that never ment
 a 2011 Duke Energy 8-K). <a href="receipts.html">Receipts</a> lists every recent bankruptcy and what the score said before it.</p>
 <h2>Percentiles</h2><p>"Riskier than X% of filers" compares a filing only with the filings made in the 365 days before it, never with
 later ones, so the comparison uses only what was public at the time.</p>
+<h2 id="banks">Banks</h2><p>The company scores don't fit banks (deposits are debts by design), so banks get five checks from the quarterly
+call reports every US bank files with the FDIC, treated as public 60 days after the quarter ends: the Texas ratio (bad loans and foreclosed
+property vs. tangible equity plus loan-loss reserves), held-to-maturity bond losses vs. tangible equity, tangible capital, return on assets,
+and uninsured deposits as a share of deposits. Each SEC-filing bank holding company is linked to its banks by FDIC's holding-company name,
+checked by state. The checks were tested on every US bank failure since 2006; the results and why pages show no single combined ranking
+are on the <a href="track-record.html#banks">track record</a>.</p>
 <h2>Classic scores</h2><p>Altman Z-Score (1968) uses five ratios to measure bankruptcy risk; market value comes from the public float
 on the 10-K cover page. Z'' (1995) swaps market value for book equity. Piotroski F-Score (2000) counts nine pass/fail health tests.
 Beneish M-Score (1999) combines eight ratios that tend to move before earnings manipulation is found.</p>
@@ -555,6 +586,7 @@ honestly with the companies that disappeared?</p>
 HIST: dict = {}
 NAMES: dict = {}
 IND_SLUGS: dict = {}   # SEC industry name -> industry page slug (src/web/industries.py)
+BANK_PAGES: list = []  # CIKs of bank holding companies that got a bank page (src/web/banks.py)
 
 
 def write_alerts(alerts, timeline, latest, as_of):
@@ -691,6 +723,13 @@ def build():
         not_bankruptcy = frozenset(a for (a,) in con.execute("SELECT accn FROM bk_verified WHERE NOT verified").fetchall()) \
             if con.execute("SELECT COUNT(*) FROM duckdb_tables() WHERE table_name = 'bk_verified'").fetchone()[0] else frozenset()
         rq_all = con.execute("SELECT * FROM risk_q ORDER BY cik, available_date, accn").df()
+        bank = {"link": con.execute("SELECT * FROM sec_fdic_link ORDER BY cik, CERT").df(),
+                "stress": con.execute("""SELECT * FROM bank_stress WHERE CERT IN (SELECT CERT FROM sec_fdic_link)
+                                         OR CERT IN (SELECT CERT FROM fdic_failures WHERE fail_date >= DATE '2023-01-01')
+                                         ORDER BY CERT, repdte""").df(),
+                "comp": {r["cik"]: r for r in con.execute("""SELECT c.cik, coalesce(d.display_name, c.name) AS name, c.tickers, c.status
+                          FROM companies c LEFT JOIN display_names d USING (cik) WHERE c.cik IN (SELECT cik FROM sec_fdic_link)""").df().to_dict("records")},
+                "fails": con.execute("SELECT CERT, NAME, PSTALP, fail_date FROM fdic_failures").df()}
         names_all = con.execute("SELECT d.cik, d.display_name AS name, c.tickers FROM display_names d JOIN companies c USING (cik)").df()
     RISK_Q.update({r.cik: r for r in rq.itertuples()})
     ALERT_COUNT.update(alerts["cik"].value_counts().to_dict())
@@ -701,7 +740,7 @@ def build():
         ("composite", "composite_results.json"), ("ablation", "composite_ablation.json"),
         ("restatement", "restatement_results.json"), ("classic", "track_record.json"),
         ("distress", "distress_exit_results.json"), ("returns", "returns_results.json"),
-        ("fraud", "fraud_results.json"), ("quarterly", "quarterly_results.json")]}
+        ("fraud", "fraud_results.json"), ("quarterly", "quarterly_results.json"), ("banks", "bank_results.json")]}
     if SITE.exists():
         shutil.rmtree(SITE)
     (SITE / "c").mkdir(parents=True)
@@ -721,6 +760,10 @@ def build():
     from src.web.cases import CASES, write_cases
     write_cases(SITE, timeline, HIST, events, chart, set(latest["cik"]))
     n_ind = write_industries(SITE, latest, events, IND_SLUGS, pd.Timestamp(as_of).date())
+    from src.web.banks import write_bank_pages
+    bank["res"] = results["banks"]
+    n_bank = write_bank_pages(SITE, bank, chart, set(latest["cik"]))
+    BANK_PAGES[:] = [c for c in bank["link"]["cik"].unique() if (SITE / "c" / f"{c}.html").exists() and c not in set(latest["cik"])]
     from src.web.api import write_api
     n_api = write_api(SITE, latest, HIST, rq_all, ev_by, WHY, AAER,
                       receipts_rows(events, timeline, as_of, not_bankruptcy=not_bankruptcy), pd.Timestamp(as_of).date())
@@ -747,12 +790,12 @@ def build():
     (SITE / "about.html").write_text(about())
     # sitemap + robots.txt so search engines can find every company page
     from src.web.style import SITE_URL
-    urls = ["", "new.html", "alerts.html", "receipts.html", "research/index.html"] + [f"research/{c['slug']}.html" for c in CASES] + ["digest/index.html", "screener.html", "track-record.html", "methodology.html", "about.html", "api/index.html", "industry/index.html"] + [f"industry/{v}.html" for v in IND_SLUGS.values()] + [f"c/{c}.html" for c in latest["cik"]]
+    urls = ["", "new.html", "alerts.html", "receipts.html", "research/index.html"] + [f"research/{c['slug']}.html" for c in CASES] + ["digest/index.html", "screener.html", "track-record.html", "methodology.html", "about.html", "api/index.html", "industry/index.html", "banks/index.html"] + [f"industry/{v}.html" for v in IND_SLUGS.values()] + [f"c/{c}.html" for c in BANK_PAGES] + [f"c/{c}.html" for c in latest["cik"]]
     (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                       + "".join(f"<url><loc>{SITE_URL}{u}</loc><lastmod>{as_of}</lastmod></url>" for u in urls) + "</urlset>")
     (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n")
     size = sum(p.stat().st_size for p in SITE.rglob("*") if p.is_file())
-    print(f"site/: {len(latest):,} company pages, {size/1e6:.0f} MB; receipts: {receipts_n}; API: {n_api:,} companies; {n_ind} industry pages")
+    print(f"site/: {len(latest):,} company pages, {size/1e6:.0f} MB; receipts: {receipts_n}; API: {n_api:,} companies; {n_ind} industry pages; banks: {n_bank}")
 
 
 if __name__ == "__main__":

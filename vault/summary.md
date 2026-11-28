@@ -242,3 +242,12 @@
 - Receipts is now 28 of 39 (was 30). The full-history number is 69%.
 - One old claim dropped: 10-Qs don't warn earlier, they warn more companies.
 - New industry pages: each industry's companies ranked by risk (121 pages). Good for Google searches.
+
+## Bank stress checks (Nov 28)
+- Banks need different checks. Built five from FDIC bank reports.
+- Checks: bad loans (Texas ratio), bond losses, capital, profit, uninsured deposits.
+- Tested on all 563 US bank failures since 2006. Combined: AUC 0.92.
+- Old-style Texas ratio alone did better overall (0.95), but missed SVB, Signature, First Republic.
+- Our combined check caught all three (88-92%).
+- Ranking named banks wasn't fair (big banks look scary just for being big).
+- So bank pages show the five facts, not one score. 859 bank pages.

@@ -45,3 +45,8 @@ Traps that cost time once. Format: **symptom** → cause → fix.
 - **Symptom:** none visible; found while writing answers to likely criticism.
 - **Cause:** `groupby("year").rank(pct=True)` compares a January filing with filings made later that year.
 - **Fix:** `trailing_pctile` (365 days up to the filing). Effect was small (~2 points), but claims of "only data public at the time" must be literally true.
+
+## FDIC abbreviates holding-company names; SEC addresses move
+- **Symptom:** only 185 of 342 active SEC banks linked to FDIC banks; SVB not linked.
+- **Cause:** FDIC writes "PFS BCORP INC", "FINL", "CMTY"; SVB Financial's SEC address moved to Texas after its California bank failed.
+- **Fix:** expand abbreviations before matching (301 linked); state check against business OR mailing address; documented manual link for SVB.
