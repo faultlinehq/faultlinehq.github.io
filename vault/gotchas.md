@@ -50,3 +50,8 @@ Traps that cost time once. Format: **symptom** → cause → fix.
 - **Symptom:** only 185 of 342 active SEC banks linked to FDIC banks; SVB not linked.
 - **Cause:** FDIC writes "PFS BCORP INC", "FINL", "CMTY"; SVB Financial's SEC address moved to Texas after its California bank failed.
 - **Fix:** expand abbreviations before matching (301 linked); state check against business OR mailing address; documented manual link for SVB.
+
+## LM 10-X Summaries repeat some accession numbers
+- **Symptom:** text test had more rows/events than the main test (25,586 vs 25,195).
+- **Cause:** ~9,700 accessions appear twice in the file (one filing for several co-registrants).
+- **Fix:** drop duplicate accessions before joining.

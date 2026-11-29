@@ -251,3 +251,10 @@
 - Our combined check caught all three (88-92%).
 - Ranking named banks wasn't fair (big banks look scary just for being big).
 - So bank pages show the five facts, not one score. 859 bank pages.
+
+## 10-K tone test (Nov 28)
+- Tested the standard finance word lists on every 10-K since 1993.
+- Counted negative, uncertain, lawsuit words, length, and yearly changes.
+- Result: adds nothing to bankruptcy, restatement or fraud models.
+- Tone alone has some signal, but the numbers already have it.
+- Paper now answers 9 research questions.

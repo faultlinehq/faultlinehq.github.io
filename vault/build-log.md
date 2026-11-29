@@ -179,3 +179,10 @@ One entry per session, newest at the bottom. Each entry must be enough to resume
 - **Results (12 months ahead, 563 failures since 2006):** index AUC 0.92; Texas ratio alone 0.95; capital 0.92; ROA 0.92; bond losses 0.47; uninsured 0.34. Top 10% of reports held 84% of failure reports; 474 of 563 failed banks in the most stressed 10% at their last report. 2023: SVB/Signature/First Republic at 92/92/88 on the index vs 30-36 on Texas alone. Banks over $10B since 2012: index 0.83, Texas 0.15.
 - **Decision:** no single ranking on named-bank pages. All-bank ranking puts big healthy banks near the top (median $10B+ bank at the 82nd percentile); similar-size ranking (AUC 0.89, added after seeing results) drops the 2023 failures to 54-65. Pages show the five checks as facts with classic lines (Texas > 100%, capital < 4%, losses); the index stays a research result.
 - **Next:** wait for mentor feedback; Reddit post; license for API data (Mahir).
+
+## 2026-11-28 (cont.): 10-K tone test (research question 9)
+- **Did:** `src/model/text_tone.py`: Loughran-McDonald 10-X Summaries (Notre Dame SRAF, 1993-2025, 188 MB, research-use license) joined to each original 10-K by accession number; tone shares (negative, positive, uncertainty, litigious, strong/weak modal, constraining, complexity, log length) + year-over-year changes ("Lazy Prices"); same walk-forward models with/without. Result committed to `data/reference/text_results.json` (weekly run has no LM file). Paper RQ9 + references, Track record section. `tests/test_text_tone.py` (45 pass).
+- **Result:** adds nothing. Bankruptcy 0.850 -> 0.847; restatements 0.705 -> 0.695; fraud (real time) 0.618 -> 0.607. Tone alone: bankruptcy 0.66 (negative share 0.64), restatements 0.59; long/complex 10-Ks rank fraud at 0.65 (size). Year-over-year changes ~0.53.
+- **Bug:** the LM file lists ~9,700 accessions twice (co-registrant filings) -> duplicated rows in the join; deduplicated by accession.
+- **Decision:** not used on the site (license + it doesn't help).
+- **Next:** mentor feedback; Reddit post; API license (Mahir).

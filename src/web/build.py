@@ -419,6 +419,7 @@ def track_record(results):
     c, a, rs, tr, de = results["composite"], results["ablation"], results["restatement"], results["classic"], results["distress"]
     fr = results["fraud"]
     bk = results["banks"]
+    tt = results["text"]
     qr = results["quarterly"]
     rt = results["returns"]["main_dark_minus_50"]
     names = {"faultline_riskiest_10pct": "Faultline riskiest 10%", "faultline_10_to_20pct": "Faultline next 10%",
@@ -469,6 +470,13 @@ announced so far reached an AUC of {fr['real_time']['faultline_auc']:.2f} and it
 of fraud years. The Beneish M-Score reached {fr['real_time']['beneish']['auc']:.2f} and {fr['real_time']['beneish']['top10']*100:.0f}%.
 With hindsight (every case known today) the model reached {fr['hindsight_cv']['faultline_auc']:.2f}. That is too weak to label named
 companies, so company pages list SEC cases as facts and show no fraud score.</p></section>
+<section><h2>The tone of the 10-K</h2><p>Does the way a 10-K is written add warning signal? Using the Loughran-McDonald finance word
+lists (research summaries of every 10-K, 1993-2025), the share of negative, uncertain, litigious and other words, length, complexity and
+how they changed from last year were added to the same walk-forward models. Bankruptcy: AUC {tt['bankruptcy']['numbers_auc']:.3f} without them,
+{tt['bankruptcy']['numbers_plus_text_auc']:.3f} with them. Restatements: {tt['restatement']['numbers_auc']:.3f} vs {tt['restatement']['numbers_plus_text_auc']:.3f}.
+SEC fraud cases: {tt['fraud']['numbers_auc']:.3f} vs {tt['fraud']['numbers_plus_text_auc']:.3f}. Tone alone carries some signal (negative words rank
+bankruptcies at {tt['bankruptcy']['single_feature_auc']['t_neg']:.2f}), but the numbers already contain it. The word lists are licensed for research, so
+the live scores don't use them.</p></section>
 <section id="banks"><h2>Banks</h2><p>Banks are scored separately, from their quarterly FDIC call reports, with a stress index fixed
 before testing: the average of five percentiles (Texas ratio, held-to-maturity bond losses vs. equity, tangible capital, return on
 assets, uninsured deposit share). Tested on {bk['all_12m']['bank_quarters']:,} bank reports since 2006 and {bk['all_12m']['banks_failed']} bank failures,
@@ -741,6 +749,7 @@ def build():
         ("restatement", "restatement_results.json"), ("classic", "track_record.json"),
         ("distress", "distress_exit_results.json"), ("returns", "returns_results.json"),
         ("fraud", "fraud_results.json"), ("quarterly", "quarterly_results.json"), ("banks", "bank_results.json")]}
+    results["text"] = json.loads((ROOT / "data" / "reference" / "text_results.json").read_text())   # src/model/text_tone.py
     if SITE.exists():
         shutil.rmtree(SITE)
     (SITE / "c").mkdir(parents=True)
