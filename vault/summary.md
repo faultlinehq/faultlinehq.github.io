@@ -1,5 +1,27 @@
 # Faultline: everything so far (simple version)
 
+## Where things stand (end of session, Nov 28, 2026)
+Current numbers (some older lines below have earlier versions):
+- 15,686 companies, 10,349 dead or gone. 1,134 bankrupt companies after the label check.
+- Bankruptcy model: AUC 0.85 vs Altman 0.71. Riskiest 10% catches 52% (Altman 13%).
+- Since 2017, 69% of bankruptcies were in our riskiest 10% at the last score.
+- Receipts (last 12 months): 28 of 39.
+- 10-Qs: warn more companies (324 vs 263 of 464), not earlier.
+- Fraud: 0.63. Restatements: 0.74. Banks: 0.92 on 563 failures.
+- Paper: 9 research questions. 45 tests pass.
+- Site: 7,698 company pages, 859 bank pages, 121 industry pages, 5 case studies, free API, alerts, weekly email draft.
+
+Waiting on you:
+- Pick a license for the free API data (e.g. CC BY 4.0).
+- Check Search Console in a few days ("Couldn't fetch" should turn to "Success").
+- Feedback from your mentor. Then the Reddit post (draft in docs/marketing/launch-kit.md).
+- Send the weekly digest draft in Buttondown each Sunday.
+
+Next session ideas:
+- Launch week 2: Reddit post.
+- Read 10-K meaning, not word counts (only if free and worth it).
+- Paper review by a teacher or professor.
+
 ## Setup (Nov 25)
 - Installed Python 3.12 on your Mac.
 - Made a project folder with a clean structure.
