@@ -4,15 +4,15 @@
 Current numbers (some older lines below have earlier versions):
 - 15,686 companies, 10,349 dead or gone. 1,134 bankrupt companies after the label check.
 - Bankruptcy model: AUC 0.85 vs Altman 0.71. Riskiest 10% catches 52% (Altman 13%).
-- Since 2017, 69% of bankruptcies were in our riskiest 10% at the last score.
-- Receipts (last 12 months): 28 of 39.
-- 10-Qs: warn more companies (324 vs 263 of 464), not earlier.
+- Since 2017, 69% of bankruptcies (327 of 475) were in our riskiest 10% at the last score.
+- Receipts (last 12 months): 29 of 39.
+- 10-Qs: warn more companies (317 vs 276 of 464).
 - Fraud: 0.63. Restatements: 0.74. Banks: 0.92 on 563 failures.
 - Paper: 9 research questions. 45 tests pass.
 - Site: 7,698 company pages, 859 bank pages, 121 industry pages, 5 case studies, free API, alerts, weekly email draft.
 
 Waiting on you:
-- Pick a license for the free API data (e.g. CC BY 4.0).
+- (Done: API data is CC BY 4.0.)
 - Check Search Console in a few days ("Couldn't fetch" should turn to "Success").
 - Feedback from your mentor. Then the Reddit post (draft in docs/marketing/launch-kit.md).
 - Send the weekly digest draft in Buttondown each Sunday.
@@ -280,3 +280,13 @@ Next session ideas:
 - Result: adds nothing to bankruptcy, restatement or fraud models.
 - Tone alone has some signal, but the numbers already have it.
 - Paper now answers 9 research questions.
+
+## Making it bulletproof (Nov 28, late)
+- Data license: CC BY 4.0 (reuse with credit).
+- Checked all 139,834 links on the site. None broken.
+- Google PageSpeed: home page 100/100/100/100. Company pages 95/100/100/100.
+- Found the database could rebuild slightly differently each time. Fixed it.
+- Now two full rebuilds give identical data. Results are final.
+- Checked 44 companies' numbers against their real 10-Ks. No wrong numbers.
+- Weekly run now survives outside outages (uses last good results).
+- Bank checks added to the free API.

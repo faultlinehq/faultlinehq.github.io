@@ -145,4 +145,15 @@ before the closure, and the research index (among all US bank reports of the yea
         "Five stress checks for every SEC-filing US bank from FDIC call reports: bad loans, bond losses, capital, profit, uninsured deposits.",
         root="../", active="screener.html"))
     (site / "data" / "banks.json").write_text(json.dumps(search, separators=(",", ":")))
+    # free API (src/web/api.py docs): the five checks for every active SEC-filing bank, as facts
+    num = lambda v, d=4: None if v is None or v != v else round(float(v), d)
+    api = [{"cik": int(cik), "name": n, "ticker": t or None, "bank": b, "call_report": str(l["repdte"].date()),
+            "bank_assets_thousands": num(l["ASSET"], 0), "size_group": l["size_group"],
+            "checks": {r: {"value": num(l[r]), "riskier_than_similar_size": num(l[f"{r}_peer_pct"], 3)} for r in RATIOS},
+            "classic_lines_crossed": [LINE_WORDS[x] for x in fl], "url": f"c/{int(cik)}.html"}
+           for a, cik, n, t, b, l, fl in out_rows]
+    (site / "api" / "v1").mkdir(parents=True, exist_ok=True)
+    (site / "api" / "v1" / "banks.json").write_text(json.dumps(
+        {"license": "CC BY 4.0", "source": "FDIC call reports", "note": "Five stress checks as facts, not a chance of failure.",
+         "checks": {r: LABELS[r] for r in RATIOS}, "banks": api}, separators=(",", ":"), allow_nan=False))
     return {"pages": len(search), "active_listed": len(out_rows), "flagged": n_flag, "fail_rows": len(frows)}

@@ -1,0 +1,186 @@
+{
+  "design": "fixed before testing; see src/model/banks.py",
+  "all_12m": {
+    "bank_quarters": 513225,
+    "failed_within": 2241,
+    "banks_failed": 563,
+    "index_auc": 0.9166013911348639,
+    "index_top5": 0.5060240963855421,
+    "index_top10": 0.8362338241856314,
+    "peer_index_auc": 0.8931518152204264,
+    "by_size": {
+      "under $1B": {
+        "reports": 451557,
+        "failed": 1869,
+        "index_auc": 0.9263055534210276,
+        "texas_auc": 0.9591857607446543
+      },
+      "$1B-$10B": {
+        "reports": 51746,
+        "failed": 280,
+        "index_auc": 0.8772002042957625,
+        "texas_auc": 0.9543943713186515
+      },
+      "over $10B": {
+        "reports": 9922,
+        "failed": 92,
+        "index_auc": 0.7299018090141094,
+        "texas_auc": 0.7378333849352028
+      }
+    },
+    "ratio_auc": {
+      "texas": 0.9490938915990069,
+      "bond_loss": 0.4683174368585613,
+      "capital": 0.923616819233756,
+      "roa": 0.9187563028159552,
+      "uninsured": 0.34259795754794053
+    },
+    "texas_over_100": {
+      "alarm_rate": 0.015712406839105655,
+      "caught": 0.6947791164658634
+    },
+    "capital_under_4": {
+      "alarm_rate": 0.009707243411758975,
+      "caught": 0.4533690316822847
+    }
+  },
+  "all_24m": {
+    "bank_quarters": 495079,
+    "failed_within": 4467,
+    "banks_failed": 563,
+    "index_auc": 0.872683325262658,
+    "index_top5": 0.41325274233266174,
+    "index_top10": 0.6926348779941796,
+    "peer_index_auc": 0.8483097476362592,
+    "by_size": {
+      "under $1B": {
+        "reports": 437584,
+        "failed": 3710,
+        "index_auc": 0.886054209510215,
+        "texas_auc": 0.909241153172682
+      },
+      "$1B-$10B": {
+        "reports": 48206,
+        "failed": 575,
+        "index_auc": 0.8013034258835815,
+        "texas_auc": 0.8894065519989265
+      },
+      "over $10B": {
+        "reports": 9289,
+        "failed": 182,
+        "index_auc": 0.6604049294287573,
+        "texas_auc": 0.6696726464487528
+      }
+    },
+    "ratio_auc": {
+      "texas": 0.896315924010852,
+      "bond_loss": 0.47607297096394197,
+      "capital": 0.8462501421350321,
+      "roa": 0.8493326911599239,
+      "uninsured": 0.42404329669585095
+    },
+    "texas_over_100": {
+      "alarm_rate": 0.0161772161614611,
+      "caught": 0.48444145959256774
+    },
+    "capital_under_4": {
+      "alarm_rate": 0.009545951252224393,
+      "caught": 0.27042758003134093
+    }
+  },
+  "wave_2008_2011": {
+    "bank_quarters": 129322,
+    "failed_within": 1787,
+    "banks_failed": 475,
+    "index_auc": 0.9197402716556801,
+    "index_top5": 0.4532736429770565,
+    "index_top10": 0.7655288192501399,
+    "peer_index_auc": 0.9024264557197494,
+    "by_size": {
+      "under $1B": {
+        "reports": 118551,
+        "failed": 1470,
+        "index_auc": 0.930054505552787,
+        "texas_auc": 0.9511632768685577
+      },
+      "$1B-$10B": {
+        "reports": 9070,
+        "failed": 244,
+        "index_auc": 0.8413071662338918,
+        "texas_auc": 0.9191314410107245
+      },
+      "over $10B": {
+        "reports": 1701,
+        "failed": 73,
+        "index_auc": 0.7164518191915452,
+        "texas_auc": 0.611600080778163
+      }
+    },
+    "ratio_auc": {
+      "texas": 0.9380206593221875,
+      "bond_loss": 0.4956193675620537,
+      "capital": 0.9184705585326671,
+      "roa": 0.9048318346792191,
+      "uninsured": 0.4226640041560274
+    },
+    "texas_over_100": {
+      "alarm_rate": 0.03355964182428357,
+      "caught": 0.6911024062674874
+    },
+    "capital_under_4": {
+      "alarm_rate": 0.011436569183897558,
+      "caught": 0.40962506994963627
+    }
+  },
+  "since_2012": {
+    "bank_quarters": 313523,
+    "failed_within": 406,
+    "banks_failed": 124,
+    "index_auc": 0.904700592647414,
+    "index_top5": 0.4729064039408867,
+    "index_top10": 0.8694581280788177,
+    "peer_index_auc": 0.9028913136563268,
+    "by_size": {
+      "under $1B": {
+        "reports": 267834,
+        "failed": 372,
+        "index_auc": 0.908929068649527,
+        "texas_auc": 0.9497209954375592
+      },
+      "$1B-$10B": {
+        "reports": 38422,
+        "failed": 22,
+        "index_auc": 0.9406013257575757,
+        "texas_auc": 0.9726053503787879
+      },
+      "over $10B": {
+        "reports": 7267,
+        "failed": 12,
+        "index_auc": 0.8285205605329656,
+        "texas_auc": 0.15149322306455318
+      }
+    },
+    "ratio_auc": {
+      "texas": 0.929767490695169,
+      "bond_loss": 0.4773098393286726,
+      "capital": 0.9533589653566216,
+      "roa": 0.8930015080687743,
+      "uninsured": 0.18980499272554424
+    },
+    "texas_over_100": {
+      "alarm_rate": 0.01165783690510744,
+      "caught": 0.7758620689655172
+    },
+    "capital_under_4": {
+      "alarm_rate": 0.01076476048009237,
+      "caught": 0.6847290640394089
+    }
+  },
+  "failed_banks_last_report": {
+    "banks": 563,
+    "in_riskiest_10pct": 474,
+    "in_riskiest_5pct": 271,
+    "in_safer_half": 12,
+    "median_days_before": 54.0
+  }
+}

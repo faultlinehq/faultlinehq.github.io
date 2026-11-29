@@ -55,3 +55,8 @@ Traps that cost time once. Format: **symptom** → cause → fix.
 - **Symptom:** text test had more rows/events than the main test (25,586 vs 25,195).
 - **Cause:** ~9,700 accessions appear twice in the file (one filing for several co-registrants).
 - **Fix:** drop duplicate accessions before joining.
+
+## Same-filing duplicate tags made rebuilds non-deterministic
+- **Symptom:** same input files, different AUC (0.848 vs 0.851) after a rebuild.
+- **Cause:** ORDER BY without a final unique key in window functions (annual.py) and arg_min with tied dates (text_signals.py); DuckDB breaks ties arbitrarily.
+- **Fix:** always end ORDER BY / arg_min keys with a unique column (value, form, accession). Test: run the full update twice and hash every table (scratch script in the build log).

@@ -99,13 +99,15 @@ def write_api(site, latest, hist_by, rq_all, ev_by, why_by, aaer_by, receipts, a
         doc = company_json(r, q, hist_by.get(r.cik, pd.DataFrame()), rq_by.get(r.cik, empty_q),
                            ev_by.get(r.cik, pd.DataFrame(columns=["event", "filed", "accn"])), why, aaer_by.get(r.cik))
         (root / "c" / f"{int(r.cik)}.json").write_text(json.dumps(doc, separators=(",", ":"), allow_nan=False))
-    (root / "companies.json").write_text(json.dumps({"as_of": str(as_of), "count": len(rows), "companies": rows},
+    (root / "companies.json").write_text(json.dumps({"as_of": str(as_of), "license": "CC BY 4.0", "count": len(rows), "companies": rows},
                                                     separators=(",", ":"), allow_nan=False))
     rec = [{"cik": int(x.cik), "bankruptcy_filed": _date(x.filed), "last_score_filed": _date(x.score_date), "last_score_form": x.src if isinstance(x.src, str) else None,
             "last_bankruptcy_percentile": _num(x.p, 3), "first_in_riskiest_10pct": _date(x.first_top)} for x in receipts.itertuples()]
     (root / "receipts.json").write_text(json.dumps({"as_of": str(as_of), "rows": rec}, separators=(",", ":"), allow_nan=False))
     (root / "meta.json").write_text(json.dumps({"version": VERSION, "as_of": str(as_of), "fields": FIELDS,
-                                                "source": "SEC EDGAR (XBRL company facts, filing index)",
+                                                "source": "SEC EDGAR (XBRL company facts, filing index); FDIC BankFind (bank checks)",
+                                                "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+                                                "attribution": "Faultline (mahirzmansuri-hash.github.io/earnings-scanner)",
                                                 "docs": f"{SITE_URL}api/index.html"}, indent=1))
     ex = f"{SITE_URL}api/{VERSION}/c/320193.json"
     body = f"""<section><h1>Free data API</h1>
@@ -116,6 +118,8 @@ browser, a spreadsheet, Python or anything else. Data as of {as_of}.</p>
 <tr><td class="mono">api/{VERSION}/c/&lt;cik&gt;.json</td><td>One company: every 10-K and 10-Q score since 2016, filing events, SEC accounting cases, what drives the latest score.
 Example: <a href="{VERSION}/c/320193.json">Apple (CIK 320193)</a></td></tr>
 <tr><td class="mono"><a href="{VERSION}/receipts.json">api/{VERSION}/receipts.json</a></td><td>Bankruptcies of the last 12 months and the last score before each</td></tr>
+<tr><td class="mono"><a href="{VERSION}/banks.json">api/{VERSION}/banks.json</a></td><td>Every active SEC-filing bank: the five
+bank stress checks from FDIC call reports (Texas ratio, bond losses, capital, return on assets, uninsured deposits)</td></tr>
 <tr><td class="mono"><a href="{VERSION}/meta.json">api/{VERSION}/meta.json</a></td><td>Data date and what each field means</td></tr>
 </tbody></table></div>
 <h2>Example (Python)</h2>
@@ -125,13 +129,17 @@ print(apple["bankruptcy_percentile"], apple["history_10k"][-1])</pre>
 <h2>Fields</h2><ul>{"".join(f"<li><span class=mono>{k}</span>: {v}</li>" for k, v in FIELDS.items())}</ul>
 <p class="note">Point in time: each score uses only filings public on its date, from a model trained only on earlier outcomes. Companies
 are looked up by SEC CIK (find it on any company page). Banks and insurers are not scored. Research data, not investment advice;
-if you use it, please link back to Faultline.</p></section>"""
+if you use it, please link back to Faultline.</p>
+<h2>License</h2><p>Faultline's scores and this API are licensed under
+<a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 (CC BY 4.0)</a>: you may share and adapt them for
+any purpose, including commercially, if you credit "Faultline (mahirzmansuri-hash.github.io/earnings-scanner)" and say if you changed
+anything. The underlying SEC and FDIC data are U.S. government public data.</p></section>"""
     ld = {"@context": "https://schema.org", "@type": "Dataset", "name": "Faultline bankruptcy and accounting-risk scores",
           "description": "Point-in-time bankruptcy and restatement risk scores, Altman Z, Piotroski F and Beneish M scores for US public "
                          "companies, computed from SEC EDGAR XBRL filings and updated weekly.",
           "url": f"{SITE_URL}api/index.html", "isAccessibleForFree": True, "dateModified": str(as_of),
           "creator": {"@type": "Person", "name": "Mahir"}, "temporalCoverage": "2016/..",
-          "spatialCoverage": "United States", "keywords": ["bankruptcy prediction", "Altman Z-Score", "SEC EDGAR", "forensic accounting"],
+          "spatialCoverage": "United States", "license": "https://creativecommons.org/licenses/by/4.0/", "keywords": ["bankruptcy prediction", "Altman Z-Score", "SEC EDGAR", "forensic accounting"],
           "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{SITE_URL}api/{VERSION}/companies.json"}]}
     body += f'<script type="application/ld+json">{json.dumps(ld)}</script>'
     (site / "api" / "index.html").write_text(page("Free data API · Faultline", body,

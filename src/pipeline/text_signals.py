@@ -100,7 +100,7 @@ def build_text_signals(con) -> pd.DataFrame:
     flags = {name: collect(name, phrase, until) for name, phrase in PHRASES.items()}
     # original 10-K accession for each company-year (the filing the point-in-time row is dated by)
     rows = con.execute("""
-        SELECT cik, period_end, arg_min(accn_first, filed_first) AS accn
+        SELECT cik, period_end, arg_min(accn_first, (filed_first, accn_first)) AS accn   -- tie-break by accession: same-day filings made results random
         FROM annual GROUP BY cik, period_end""").df()
     for name, accns in flags.items():
         rows[f"tx_{name}"] = rows["accn"].isin(accns).astype(int)

@@ -16,13 +16,13 @@ Tested out of sample on filings from 2016 to 2023 (25,195 company-years, 539 ban
 |---|---|---|---|---|
 | Ranking accuracy (AUC; 0.5 = coin flip) | 0.71 | 0.72 | 0.74 | 0.85 |
 | Bankruptcies caught by flagging the riskiest 10% of companies | 13% | 11% | 13% | 52% |
-| Share of companies flagged to catch 86% of bankruptcies | 50% | | | 35% |
+| Share of companies flagged to catch 86% of bankruptcies | 50% | | | 36% |
 
-Quarterly updates (10-Qs, 2016-2023, 99,584 filing dates): scoring each 10-Q with trailing-twelve-month numbers raised the AUC from 0.81 (score from the last 10-K) to 0.82, caught 51% of bankruptcies in the riskiest 10% instead of 43%, and warned 324 of 464 later-bankrupt companies instead of 263, with about the same lead time (median 512 vs 507 days before the filing).
+Quarterly updates (10-Qs, 2016-2023, 99,584 filing dates): scoring each 10-Q with trailing-twelve-month numbers raised the AUC from 0.81 (score from the last 10-K) to 0.82, caught 50% of bankruptcies in the riskiest 10% instead of 43%, and warned 317 of 464 later-bankrupt companies instead of 276.
 
 Accounting fraud (SEC enforcement releases, fiscal 2013-2019, 266 misstated company-years): much harder. Trained only on cases the SEC had already announced, the model reached an AUC of 0.63 against 0.58 for the Beneish M-Score (0.69 with hindsight). Company pages list SEC cases as facts; there is no fraud score.
 
-Stock outcomes (free approximation from 10-K cover-page market values, companies worth $10M+, 2016-2022): Faultline's riskiest 10% had a median change of -12.4% the following year against +2.4% for its safest half, and 32% of them lost half their value or more against 11%.
+Stock outcomes (free approximation from 10-K cover-page market values, companies worth $10M+, 2016-2022): Faultline's riskiest 10% had a median change of -12.6% the following year against +2.6% for its safest half, and 33% of them lost half their value or more against 11%.
 
 Counting companies that stopped filing without being bought as failures too (a "distress exit"), Faultline's AUC is 0.84 against 0.75 for Altman.
 
@@ -68,6 +68,10 @@ cp .env.example .env      # then put your name and email in it (SEC requires thi
 Only formal bankruptcy filings count as bankruptcies, so distressed sales and out-of-court restructurings are scored as misses. Financial companies are not scored. A score ranks a company's filings against the filings of companies that later failed or restated; it is not a forecast for any single company.
 
 Faultline is research, not investment advice.
+
+## License
+
+Scores, website content and the data API: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (reuse freely with credit to Faultline). The underlying SEC and FDIC data are U.S. government public data. The Loughran-McDonald word-count summaries used in one research test are not included and remain under their own research-use terms.
 
 ## About
 

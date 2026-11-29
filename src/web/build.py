@@ -310,10 +310,12 @@ def m_read(m):
 
 # ---------- other pages ----------
 SEARCH_JS = """<script>
-(async()=>{const box=document.getElementById('q'),out=document.getElementById('res');let data=[];
-try{data=await (await fetch('ROOTdata/companies.json')).json()}catch(e){}
-try{data=data.concat(await (await fetch('ROOTdata/banks.json')).json())}catch(e){}
-box.addEventListener('input',()=>{const q=box.value.trim().toLowerCase();out.innerHTML='';if(q.length<2){out.hidden=true;return}
+(()=>{const box=document.getElementById('q'),out=document.getElementById('res');let data=[],loading=null;
+// load the company list (1-2 MB) only when someone starts searching, not on every page view
+const load=()=>loading||(loading=(async()=>{try{data=await (await fetch('ROOTdata/companies.json')).json()}catch(e){}
+try{data=data.concat(await (await fetch('ROOTdata/banks.json')).json())}catch(e){}})());
+box.addEventListener('focus',load,{once:true});
+box.addEventListener('input',async()=>{await load();const q=box.value.trim().toLowerCase();out.innerHTML='';if(q.length<2){out.hidden=true;return}
 const hits=data.filter(c=>c.t.toLowerCase()===q||c.t.toLowerCase().split(' | ').includes(q)||c.n.toLowerCase().includes(q)||(c.f||'').toLowerCase().includes(q)).slice(0,12);
 out.hidden=!hits.length;for(const c of hits){const a=document.createElement('a');a.href='ROOTc/'+c.c+'.html';
 a.innerHTML='<span></span><span class="dim"></span>';a.children[0].textContent=c.n+(c.t?' ('+c.t.split(' | ')[0]+')':'');
@@ -587,8 +589,12 @@ def about():
 It started as a question: do the famous accounting red-flag scores actually warn people before a company fails, when you test them
 honestly with the companies that disappeared?</p>
 <p>The data is public, the code is open, and the site costs nothing to run. It updates as companies file new reports.</p>
-<p>Faultline is a publication for general information. It does not give personalized advice and is not investment advice.</p></section>"""
-    return page("About · Faultline", body, "Who built Faultline and why.", active="about.html")
+<p>Faultline is a publication for general information. It does not give personalized advice and is not investment advice.</p>
+STATS</section>"""
+    from src.web.style import GOATCOUNTER_CODE, STATS_PUBLIC
+    stats = (f'<h2>Visitors</h2><p>Traffic is counted without cookies or personal data (GoatCounter), and the numbers are public: '
+             f'<a href="https://{GOATCOUNTER_CODE}.goatcounter.com/">see the visitor dashboard</a>.</p>') if STATS_PUBLIC and GOATCOUNTER_CODE else ""
+    return page("About · Faultline", body.replace("STATS", stats), "Who built Faultline and why.", active="about.html")
 
 
 HIST: dict = {}
@@ -724,27 +730,37 @@ def build():
         latest, hist, events, accn, as_of = load(con)
         why = con.execute("SELECT * FROM risk_why").df()
         rq = con.execute("SELECT * FROM risk_q QUALIFY ROW_NUMBER() OVER (PARTITION BY cik ORDER BY available_date DESC, accn DESC) = 1").df()
-        cases_all = pd.read_csv(PROC / "aaer_cases.csv")
+        # keep last good copies of results from optional steps, so a failed outside download can't break the site
+        for f in ("aaer_cases.csv", "fraud_results.json", "bank_results.json"):
+            if (PROC / f).exists():
+                shutil.copy(PROC / f, ROOT / "data" / "reference" / f)
+        cases_all = pd.read_csv(PROC / "aaer_cases.csv" if (PROC / "aaer_cases.csv").exists() else ROOT / "data" / "reference" / "aaer_cases.csv")
         alerts = build_alerts(con, cases_all, latest)
         timeline = con.execute("""SELECT cik, available_date::DATE AS d, bankruptcy_pctile AS p, '10-K' AS src FROM risk WHERE bankruptcy_pctile IS NOT NULL
                                   UNION ALL SELECT cik, available_date::DATE, q_pctile, '10-Q' FROM risk_q WHERE q_pctile IS NOT NULL ORDER BY cik, d, src""").df()
         not_bankruptcy = frozenset(a for (a,) in con.execute("SELECT accn FROM bk_verified WHERE NOT verified").fetchall()) \
             if con.execute("SELECT COUNT(*) FROM duckdb_tables() WHERE table_name = 'bk_verified'").fetchone()[0] else frozenset()
         rq_all = con.execute("SELECT * FROM risk_q ORDER BY cik, available_date, accn").df()
-        bank = {"link": con.execute("SELECT * FROM sec_fdic_link ORDER BY cik, CERT").df(),
-                "stress": con.execute("""SELECT * FROM bank_stress WHERE CERT IN (SELECT CERT FROM sec_fdic_link)
-                                         OR CERT IN (SELECT CERT FROM fdic_failures WHERE fail_date >= DATE '2023-01-01')
-                                         ORDER BY CERT, repdte""").df(),
-                "comp": {r["cik"]: r for r in con.execute("""SELECT c.cik, coalesce(d.display_name, c.name) AS name, c.tickers, c.status
-                          FROM companies c LEFT JOIN display_names d USING (cik) WHERE c.cik IN (SELECT cik FROM sec_fdic_link)""").df().to_dict("records")},
-                "fails": con.execute("SELECT CERT, NAME, PSTALP, fail_date FROM fdic_failures").df()}
+        try:     # bank tables come from optional steps (FDIC); without them the site is built without bank pages
+            bank = {"link": con.execute("SELECT * FROM sec_fdic_link ORDER BY cik, CERT").df(),
+                    "stress": con.execute("""SELECT * FROM bank_stress WHERE CERT IN (SELECT CERT FROM sec_fdic_link)
+                                             OR CERT IN (SELECT CERT FROM fdic_failures WHERE fail_date >= DATE '2023-01-01')
+                                             ORDER BY CERT, repdte""").df(),
+                    "comp": {r["cik"]: r for r in con.execute("""SELECT c.cik, coalesce(d.display_name, c.name) AS name, c.tickers, c.status
+                              FROM companies c LEFT JOIN display_names d USING (cik) WHERE c.cik IN (SELECT cik FROM sec_fdic_link)""").df().to_dict("records")},
+                    "fails": con.execute("SELECT CERT, NAME, PSTALP, fail_date FROM fdic_failures").df()}
+        except duckdb.CatalogException:
+            bank = None
         names_all = con.execute("SELECT d.cik, d.display_name AS name, c.tickers FROM display_names d JOIN companies c USING (cik)").df()
     RISK_Q.update({r.cik: r for r in rq.itertuples()})
     ALERT_COUNT.update(alerts["cik"].value_counts().to_dict())
     cases = cases_all[(cases_all["kind"] == "accounting") & (cases_all["n_candidates"] == 1)]   # only unambiguous name matches
     AAER.update({k: g.sort_values("date") for k, g in cases.groupby("cik")})
     WHY.update({(k[0], pd.Timestamp(k[1])): g for k, g in why.groupby(["cik", "period_end"])})
-    results = {k: json.loads((PROC / f).read_text()) for k, f in [
+    def result(f):     # fresh result, or the last good copy kept in data/reference/ if an optional step failed this run
+        p = PROC / f
+        return json.loads((p if p.exists() else ROOT / "data" / "reference" / f).read_text())
+    results = {k: result(f) for k, f in [
         ("composite", "composite_results.json"), ("ablation", "composite_ablation.json"),
         ("restatement", "restatement_results.json"), ("classic", "track_record.json"),
         ("distress", "distress_exit_results.json"), ("returns", "returns_results.json"),
@@ -770,9 +786,11 @@ def build():
     write_cases(SITE, timeline, HIST, events, chart, set(latest["cik"]))
     n_ind = write_industries(SITE, latest, events, IND_SLUGS, pd.Timestamp(as_of).date())
     from src.web.banks import write_bank_pages
-    bank["res"] = results["banks"]
-    n_bank = write_bank_pages(SITE, bank, chart, set(latest["cik"]))
-    BANK_PAGES[:] = [c for c in bank["link"]["cik"].unique() if (SITE / "c" / f"{c}.html").exists() and c not in set(latest["cik"])]
+    n_bank = "skipped (no FDIC tables)"
+    if bank is not None:
+        bank["res"] = results["banks"]
+        n_bank = write_bank_pages(SITE, bank, chart, set(latest["cik"]))
+        BANK_PAGES[:] = [c for c in bank["link"]["cik"].unique() if (SITE / "c" / f"{c}.html").exists() and c not in set(latest["cik"])]
     from src.web.api import write_api
     n_api = write_api(SITE, latest, HIST, rq_all, ev_by, WHY, AAER,
                       receipts_rows(events, timeline, as_of, not_bankruptcy=not_bankruptcy), pd.Timestamp(as_of).date())

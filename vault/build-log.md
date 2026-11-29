@@ -186,3 +186,16 @@ One entry per session, newest at the bottom. Each entry must be enough to resume
 - **Bug:** the LM file lists ~9,700 accessions twice (co-registrant filings) -> duplicated rows in the join; deduplicated by accession.
 - **Decision:** not used on the site (license + it doesn't help).
 - **Next:** mentor feedback; Reddit post; API license (Mahir).
+
+## 2026-11-28 (late): Refinement, reproducibility, outside checks
+- **License:** scores/site/API under CC BY 4.0 (API docs, meta.json, companies.json, README, footer).
+- **Reproducibility bug:** rebuilding from the same files gave slightly different tables (bankruptcy AUC 0.848 vs 0.851 between runs). Causes: `annual.py` ranked tied rows (same filing reporting a tag twice) with no final tie-breaker, and FIRST_VALUE/ROW_NUMBER could pick different rows; `text_signals.py` used `arg_min(accn, filed)` with same-day ties. Fixed with value/form/accession tie-breakers. Full update run twice: ALL TABLES IDENTICAL (20 tables hashed).
+- **Final numbers** (deterministic): AUC 0.849 vs Altman 0.708; riskiest 10% 52%; 10-Qs warn 317 vs 276 of 464 (lead-time gap 514 vs 466 days not stable across data fixes, not relied on); Receipts 29/39; since 2017 327/475 (69%); returns -12.6% vs +2.6%. Paper, README, launch kit, chart, PDF updated.
+- **Company test:** `scripts/spot_check_many.py`: 44 filings (19 famous incl. Sears, Bed Bath, Car-Mart + 25 random): revenue/net income/assets printed in the 10-K text 91% (all three); all misses explained (zeros, small numbers, a 10-K/A whose numbers are XBRL-only), no wrong numbers.
+- **Sanity checks:** `scripts/sanity_checks.py`. Balance sheet off >5% in 6% of rows (mezzanine equity), 846 zero-asset shells, 119 negative revenues, 101 tiny negative bank ratios. 12,700 company-years are dated by a later year's 10-K (comparative columns); only 9 reach the scored test sample, removing them changes nothing (0.849 vs 0.845 retrained).
+- **Weekly run:** outside-data steps (AAER, FDIC, 8-K check) are optional: a failure logs a GitHub warning and the site builds from last good copies in data/reference/.
+- **Speed/quality:** search data loads only on use; favicon URL fixed (W3C's only error). PageSpeed (mobile): home 100/100/100/100, company page 95/100/100/100. Lighthouse locally was blocked (running an npm package).
+- **API:** `api/v1/banks.json` (five checks per active SEC bank).
+- **Reddit:** connected via Composio; rules fetch rate-limited (429); post waits for Mahir's approval and a warmed-up account.
+- **Researched:** no free daily prices for dead stocks (EODHD free tier ~20 calls/day); JEI student journal ($35-49 fee, needs adult senior author).
+- **Next:** Reddit post (approval), public GoatCounter dashboard (Mahir flips setting), 10-K meaning study (needs plan approval).

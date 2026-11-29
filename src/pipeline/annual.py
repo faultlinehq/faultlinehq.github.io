@@ -87,10 +87,12 @@ def build_annual(con: duckdb.DuckDBPyConnection) -> None:
                THEN abs(c.value - r.cogs - r.gp) <= 0.005 * abs(c.value) END AS identity_ok,
           -- then: 'largest' concepts take the biggest value, others the top-priority tag
           CASE WHEN c.pick = 'largest' THEN -abs(c.value) ELSE c.priority END AS tiebreak,
+          -- final tie-breakers (value, form): one filing can report the same tag twice with different values; without
+          -- them DuckDB picks one at random, so rebuilding gave slightly different data each time (Nov 28 fix)
           ROW_NUMBER() OVER (PARTITION BY c.cik, c.concept, c.period_end
-                             ORDER BY c.filed, c.accn, identity_ok DESC NULLS LAST, tiebreak) AS r_first,
+                             ORDER BY c.filed, c.accn, identity_ok DESC NULLS LAST, tiebreak, c.value, c.form) AS r_first,
           FIRST_VALUE(c.value) OVER (PARTITION BY c.cik, c.concept, c.period_end
-                             ORDER BY c.filed, c.accn, identity_ok DESC NULLS LAST, tiebreak) AS first_value,
+                             ORDER BY c.filed, c.accn, identity_ok DESC NULLS LAST, tiebreak, c.value, c.form) AS first_value,
           COUNT(DISTINCT c.accn) OVER (PARTITION BY c.cik, c.concept, c.period_end) AS n_filings
         FROM candidates c
         LEFT JOIN referee r ON r.cik = c.cik AND r.accn = c.accn AND r.period_end = c.period_end
@@ -101,7 +103,7 @@ def build_annual(con: duckdb.DuckDBPyConnection) -> None:
         SELECT *,
           ROW_NUMBER() OVER (PARTITION BY cik, concept, period_end
                              ORDER BY filed DESC, accn DESC, identity_ok DESC NULLS LAST,
-                                      (abs(value - first_value) <= 0.005 * abs(first_value)) DESC, tiebreak) AS r_latest
+                                      (abs(value - first_value) <= 0.005 * abs(first_value)) DESC, tiebreak, value, form) AS r_latest
         FROM ranked0
     )
     SELECT f.cik, f.concept, f.period_end,

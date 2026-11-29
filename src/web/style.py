@@ -80,6 +80,7 @@ FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox
 
 # Visitor counting (both public values, not secrets). Empty = nothing added to the pages.
 GOATCOUNTER_CODE = "earnings-scanner"      # the "code" from your GoatCounter site, e.g. "faultline" for faultline.goatcounter.com
+STATS_PUBLIC = False       # True once the GoatCounter dashboard is set to public (Settings -> allow anyone to view)
 GOOGLE_VERIFY = "0y-kCoVvvh4MC3Wdy95sWzlH9-NbOiAGvy2Z5zdPrm0"         # Search Console "HTML tag" method: just the content="..." value
 
 
@@ -118,12 +119,13 @@ def page(title: str, body: str, description: str, root: str = "", active: str = 
 <meta property="og:title" content="{title}"><meta property="og:description" content="{description}">
 <meta property="og:type" content="website"><meta property="og:image" content="{SITE_URL}{image}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE_URL}{image}">
-<link rel="icon" href="{FAVICON}">
+<link rel="icon" href="{FAVICON.replace(' ', '%20')}">
 <link rel="alternate" type="application/atom+xml" title="Faultline alerts" href="{SITE_URL}feed.xml">
 {FONTS}{head_extras()}<style>{CSS}</style></head><body><div class="wrap">
 <header class="mast"><a class="word" href="{root}index.html">{LOGO}Faultline</a><nav class="nav" aria-label="Main">{nav}</nav></header>
 <main>{body}</main>
 <footer>Faultline is research, not investment advice. Data: SEC EDGAR filings (free public data).
 Scores use only information that was public on each filing date.
-<a href="{root}methodology.html">How it works</a> · <a href="{root}api/index.html">Free data API</a> · <a href="{root}about.html">About</a></footer>
+<a href="{root}methodology.html">How it works</a> · <a href="{root}api/index.html">Free data API</a> · <a href="{root}about.html">About</a> ·
+Scores <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
 </div></body></html>"""

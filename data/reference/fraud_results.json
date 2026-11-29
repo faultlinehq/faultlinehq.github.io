@@ -1,0 +1,78 @@
+{
+  "test_fiscal_years": "2013-2019",
+  "real_time": {
+    "company_years": 37316,
+    "fraud_company_years": 266,
+    "fraud_companies": 95,
+    "faultline_auc": 0.6280161943319839,
+    "faultline_top10": 0.24060150375939848,
+    "beneish": {
+      "rows": 13202,
+      "fraud": 127,
+      "auc": 0.5777949744809623,
+      "top10": 0.15748031496062992,
+      "faultline_auc_same_rows": 0.5678149982686198,
+      "faultline_top10_same_rows": 0.2677165354330709
+    },
+    "restatement_model": {
+      "rows": 24559,
+      "fraud": 186,
+      "auc": 0.5007054342258687,
+      "top10": 0.1989247311827957,
+      "faultline_auc_same_rows": 0.6554472183877013,
+      "faultline_top10_same_rows": 0.2956989247311828
+    }
+  },
+  "known_cases_when_training": {
+    "2013": 11,
+    "2014": 18,
+    "2015": 32,
+    "2016": 64,
+    "2017": 88,
+    "2018": 143,
+    "2019": 182
+  },
+  "hindsight_cv": {
+    "company_years": 37316,
+    "fraud_company_years": 266,
+    "fraud_companies": 95,
+    "faultline_auc": 0.6893604456485342,
+    "faultline_top10": 0.3007518796992481,
+    "beneish": {
+      "rows": 13202,
+      "fraud": 127,
+      "auc": 0.5777949744809623,
+      "top10": 0.15748031496062992,
+      "faultline_auc_same_rows": 0.6872946808991133,
+      "faultline_top10_same_rows": 0.2677165354330709
+    },
+    "restatement_model": {
+      "rows": 24559,
+      "fraud": 186,
+      "auc": 0.5007054342258687,
+      "top10": 0.1989247311827957,
+      "faultline_auc_same_rows": 0.694610288398629,
+      "faultline_top10_same_rows": 0.3225806451612903
+    }
+  },
+  "variants": {
+    "logistic regression (ranked inputs)": {
+      "real_time_auc": 0.6333042119468713,
+      "hindsight_auc": 0.6892656743072256,
+      "real_time_top10": 0.24060150375939848,
+      "hindsight_top10": 0.2894736842105263
+    },
+    "gradient-boosted trees": {
+      "real_time_auc": 0.600920114050308,
+      "hindsight_auc": 0.6752554970422007,
+      "real_time_top10": 0.18796992481203006,
+      "hindsight_top10": 0.2894736842105263
+    },
+    "shallow trees": {
+      "real_time_auc": 0.6208061652105973,
+      "hindsight_auc": 0.6805634024332085,
+      "real_time_top10": 0.2518796992481203,
+      "hindsight_top10": 0.3007518796992481
+    }
+  }
+}
