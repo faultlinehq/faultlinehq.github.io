@@ -645,6 +645,36 @@ def write_alerts(alerts, timeline, latest, as_of):
     print(f"alerts: {len(alerts):,} since 2016, {int((alerts['date'] >= as_of - pd.Timedelta(days=90)).sum()):,} in the last 90 days")
 
 
+def write_rank_chart_page():
+    """research/bankruptcy-ranks.html: the decile chart (scripts/make_oc_chart.py) with its explanation, as a citable source page."""
+    png = ROOT / "docs" / "marketing" / "oc-bankruptcy-deciles.png"
+    if not png.exists():
+        return
+    shutil.copy(png, SITE / "research" / "bankruptcy-ranks.png")
+    body = """<section><div class="label"><a href="index.html">Research</a></div>
+<h1>Where the model ranked companies before they went bankrupt</h1>
+<p class="lede">For every US public company that filed for bankruptcy since 2017 and had a Faultline score in the 13 months before,
+this chart shows where its last score ranked among all filings of the year before it.</p>
+<p><img src="bankruptcy-ranks.png" alt="Bar chart: share of bankrupt companies by the tenth their last score fell in. About 69% were in the riskiest tenth, against 10% expected by chance." style="width:100%;height:auto;border:1px solid var(--rule)"></p>
+<h2>How to read it</h2>
+<p>Each bar is a tenth of all filers, from safest to riskiest. If the score were random, every bar would hold about 10% of the
+bankruptcies. Instead most sit in the riskiest tenth, and very few in the safer half.</p>
+<h2>Method</h2>
+<ul><li><b>Data:</b> SEC EDGAR: XBRL financial data from 10-K and 10-Q filings; bankruptcies from 8-K Item 1.03 filings, each one
+read to confirm it is about a bankruptcy.</li>
+<li><b>Model:</b> gradient-boosted trees trained walk-forward: each year's model learned only from outcomes known before that year,
+using only filings public at the time.</li>
+<li><b>Ranking:</b> each score is compared with all filings made in the 365 days before it (never later ones).</li>
+<li><b>Not shown:</b> bankrupt companies with no score in the 13 months before (mostly banks and insurers, which these scores don't
+cover, or companies without machine-readable financial data).</li>
+<li><b>Tools:</b> Python (pandas, DuckDB, scikit-learn), chart drawn with Pillow.</li></ul>
+<p>Every company is listed with its last score on the <a href="../receipts.html">Receipts</a> page (last 12 months), and the full test is on
+the <a href="../track-record.html">track record</a>. Research, not investment advice.</p></section>"""
+    (SITE / "research" / "bankruptcy-ranks.html").write_text(page("Where the model ranked companies before they went bankrupt · Faultline", body,
+        "Before US companies filed for bankruptcy, where did a point-in-time risk model rank them? Most were in the riskiest tenth.",
+        root="../", active="track-record.html", image="research/bankruptcy-ranks.png"))
+
+
 def receipts_rows(events, timeline, as_of, days=365, max_age=400, not_bankruptcy=frozenset()):
     """Every company whose first bankruptcy filing in the window came after a Faultline score, with that last score.
     Scores are walk-forward: each comes from a model trained only on outcomes known before that year."""
@@ -784,6 +814,7 @@ def build():
     receipts_n = write_receipts(events, timeline, names_all, set(latest["cik"]), as_of, not_bankruptcy)
     from src.web.cases import CASES, write_cases
     write_cases(SITE, timeline, HIST, events, chart, set(latest["cik"]))
+    write_rank_chart_page()
     n_ind = write_industries(SITE, latest, events, IND_SLUGS, pd.Timestamp(as_of).date())
     from src.web.banks import write_bank_pages
     n_bank = "skipped (no FDIC tables)"
@@ -817,7 +848,7 @@ def build():
     (SITE / "about.html").write_text(about())
     # sitemap + robots.txt so search engines can find every company page
     from src.web.style import SITE_URL
-    urls = ["", "new.html", "alerts.html", "receipts.html", "research/index.html"] + [f"research/{c['slug']}.html" for c in CASES] + ["digest/index.html", "screener.html", "track-record.html", "methodology.html", "about.html", "api/index.html", "industry/index.html", "banks/index.html"] + [f"industry/{v}.html" for v in IND_SLUGS.values()] + [f"c/{c}.html" for c in BANK_PAGES] + [f"c/{c}.html" for c in latest["cik"]]
+    urls = ["", "new.html", "alerts.html", "receipts.html", "research/index.html", "research/bankruptcy-ranks.html"] + [f"research/{c['slug']}.html" for c in CASES] + ["digest/index.html", "screener.html", "track-record.html", "methodology.html", "about.html", "api/index.html", "industry/index.html", "banks/index.html"] + [f"industry/{v}.html" for v in IND_SLUGS.values()] + [f"c/{c}.html" for c in BANK_PAGES] + [f"c/{c}.html" for c in latest["cik"]]
     (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                       + "".join(f"<url><loc>{SITE_URL}{u}</loc><lastmod>{as_of}</lastmod></url>" for u in urls) + "</urlset>")
     (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n")
