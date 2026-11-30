@@ -1,0 +1,147 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Track record · Faultline</title><meta name="description" content="How often Faultline's scores flagged bankruptcies and restatements in advance, tested out of sample.">
+<meta property="og:title" content="Track record · Faultline"><meta property="og:description" content="How often Faultline's scores flagged bankruptcies and restatements in advance, tested out of sample.">
+<meta property="og:type" content="website"><meta property="og:image" content="https://faultlinehq.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://faultlinehq.github.io/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2026%2018'%3E%3Cpath%20d='M1%206H12M14%2012H25'%20stroke='%231B3A5C'%20stroke-width='3'%20fill='none'/%3E%3Cpath%20d='M12%206L14%2012'%20stroke='%230FB3C8'%20stroke-width='3'/%3E%3C/svg%3E">
+<link rel="alternate" type="application/atom+xml" title="Faultline alerts" href="https://faultlinehq.github.io/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Libre+Franklin:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap"><meta name="google-site-verification" content="0y-kCoVvvh4MC3Wdy95sWzlH9-NbOiAGvy2Z5zdPrm0"><script data-goatcounter="https://earnings-scanner.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><style>
+:root{
+  --paper:#FFFFFF;--surface:#F4F5F3;--ink:#15191E;--ink-2:#525A63;--rule:#D9DCDF;
+  --brand:#1B3A5C;--pop:#0FB3C8;--pop-fill:#D5F4F8;
+  --safe:#2F6B4F;--watch:#9A6212;--risk:#A23B2C;--safe-bg:#E8F0EB;--watch-bg:#F6EEDF;--risk-bg:#F5E4E1;
+  --serif:"Source Serif 4",Georgia,serif;--sans:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#121518;--surface:#191D21;--ink:#E7E9EA;--ink-2:#9AA2AA;--rule:#2B3137;--brand:#9DBCDD;
+  --pop:#3CCFE0;--pop-fill:#11373D;--safe:#79B394;--watch:#D6A452;--risk:#E2806F;
+  --safe-bg:#1B2A22;--watch-bg:#2C2416;--risk-bg:#2E1C19;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans);font-variant-numeric:tabular-nums}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
+a{color:var(--brand)} a:hover{text-decoration-thickness:2px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);margin:.2em 0 .3em}
+h2{font-size:1.35rem;margin:0 0 .5em}
+p{max-width:68ch}
+.dim{color:var(--ink-2)} .mono{font-family:var(--mono);font-size:.85em}
+.label{font:500 .72rem/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.mast{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.word{display:flex;align-items:center;gap:9px;font:600 1.35rem var(--serif);color:var(--ink);text-decoration:none}
+.nav{display:flex;flex-wrap:wrap;gap:20px;font-size:.92rem}
+.nav a{color:var(--ink-2);text-decoration:none} .nav a.on,.nav a:hover{color:var(--ink);box-shadow:inset 0 -2px 0 var(--brand)}
+section{border-top:1px solid var(--rule);padding:32px 0;display:grid;gap:14px}
+section:first-of-type{border-top:0}
+.hl{background:var(--pop-fill);box-shadow:inset 0 -2px 0 var(--pop);padding:0 .15em}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th{font:500 .7rem var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:7px 8px;border-bottom:1px solid var(--ink);white-space:nowrap}
+td{padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.n,th.n{text-align:right} tr:hover td{background:var(--surface)}
+.read{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.read::before{content:"";width:8px;height:8px;background:var(--c,var(--ink-2));flex:none}
+td.why{width:38%;min-width:120px}td.why .read{white-space:normal}.sub{display:block;font-size:.82rem;color:var(--ink-2);margin-top:2px}.bar{display:block;height:6px;background:var(--rule);margin-top:6px;max-width:160px}.bar span{display:block;height:6px}
+.big{font-size:1.5rem;font-weight:600}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border-top:1px solid var(--rule)}
+.stat{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.stat .v{font:600 1.9rem var(--sans);display:block}
+.note{font-size:.8rem;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:8px}
+.banner{border-left:3px solid var(--risk);background:var(--risk-bg);padding:10px 14px}
+.flags{list-style:none;padding:0;margin:0;display:grid}
+.flags li{padding:9px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px}
+@media (max-width:560px){.flags li{grid-template-columns:1fr;gap:2px}}
+.chip{font-size:.75rem;font-weight:500;padding:2px 7px;border-radius:2px;color:var(--c);background:var(--cb);justify-self:start}
+input,select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px;padding:7px 9px}
+input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.search{position:relative;max-width:520px}
+.search input{width:100%;font-size:1rem;padding:10px 12px}
+.results{position:absolute;left:0;right:0;top:100%;background:var(--paper);border:1px solid var(--rule);border-top:0;z-index:5;max-height:320px;overflow:auto}
+.results a{display:flex;justify-content:space-between;gap:12px;padding:8px 12px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--rule)}
+.results a:hover,.results a:focus{background:var(--surface)}
+svg text{fill:var(--ink-2);font:11px var(--sans)}
+footer{border-top:1px solid var(--rule);margin-top:40px;padding:20px 0 40px;font-size:.82rem;color:var(--ink-2)}
+.filters{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end}
+.filters label{display:grid;gap:4px;font-size:.78rem;color:var(--ink-2)}
+button{font:inherit;border:1px solid var(--brand);background:var(--brand);color:var(--paper);padding:7px 12px;border-radius:2px;cursor:pointer}
+.btn{font:500 .85rem var(--sans);color:var(--ink);background:var(--paper);border:1px solid var(--ink);border-radius:2px;padding:7px 12px;cursor:pointer}.btn:hover{background:var(--surface)}
+.watchbox{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.controls{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:12px 0}
+td.ind{max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} td.d{white-space:nowrap} .filters select{max-width:240px}
+.lede{font-size:1.15rem;line-height:1.5;color:var(--ink)}ul.cases{list-style:none;padding:0;margin:0}ul.cases li{padding:12px 0;border-bottom:1px solid var(--rule)}
+th.sort{cursor:pointer} th.sort:hover{color:var(--ink)}
+</style></head><body><div class="wrap">
+<header class="mast"><a class="word" href="index.html"><svg width="24" height="16" viewBox="0 0 26 18" aria-hidden="true"><path d="M1 6 H12 M14 12 H25" stroke="var(--brand)" stroke-width="2.4" fill="none"/><path d="M12 6 L14 12" stroke="var(--pop)" stroke-width="2.4" fill="none"/></svg>Faultline</a><nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="new.html">New filings</a><a href="alerts.html">Alerts</a><a href="receipts.html">Receipts</a><a href="screener.html">Screener</a><a href="track-record.html" class=on>Track record</a><a href="methodology.html">Methodology</a><a href="about.html">About</a></nav></header>
+<main><section><h1>Track record</h1><p class="dim">Full write-up: <a href="Faultline-paper.pdf">research paper (PDF)</a>. Stories behind the numbers:
+<a href="research/index.html">case studies</a> (Sears, Bed Bath &amp; Beyond, GE, Kraft Heinz, SVB) and <a href="receipts.html">Receipts</a>.</p><p>Every number here comes from a test where the model was trained only on years whose
+outcomes were already known, then scored years it had never seen (2016-2023). Companies that later failed or stopped filing
+are included. Banks, insurers and other financial companies are left out because these scores were not built for them.</p></section>
+<section><h2>Bankruptcy within two years</h2><p class="dim">25,195 company-years with an Altman score, 539 followed by a bankruptcy filing.</p>
+<div class="tbl"><table><thead><tr><th>Model</th><th class="n">AUC</th><th class="n">Caught in top 5%</th><th class="n">Top 10%</th><th class="n">Top 20%</th></tr></thead><tbody><tr><td>1. classic scores only</td><td class="n">0.829</td><td class="n">28%</td><td class="n">44%</td><td class="n">66%</td></tr><tr><td>2. + size &amp; fundamentals</td><td class="n">0.851</td><td class="n">33%</td><td class="n">51%</td><td class="n">72%</td></tr><tr><td>3. + filing behaviour &amp; warning events</td><td class="n">0.848</td><td class="n">35%</td><td class="n">52%</td><td class="n">71%</td></tr><tr><td>4. + 10-K text signals (full)</td><td class="n">0.847</td><td class="n">36%</td><td class="n">53%</td><td class="n">71%</td></tr><tr><td>events &amp; filing behaviour only</td><td class="n">0.639</td><td class="n">17%</td><td class="n">24%</td><td class="n">36%</td></tr><tr><td>10-K text signals only</td><td class="n">0.638</td><td class="n">13%</td><td class="n">22%</td><td class="n">40%</td></tr><tr><td>v2 test: + trends, industry, Ohlson &amp; Zmijewski</td><td class="n">0.852</td><td class="n">36%</td><td class="n">51%</td><td class="n">72%</td></tr><tr><td>Altman Z-Score (1968)</td><td class="n">0.708</td><td class="n">5%</td><td class="n">13%</td><td class="n">38%</td></tr><tr><td>Ohlson O-Score (1980)</td><td class="n">0.720</td><td class="n">5%</td><td class="n">11%</td><td class="n">34%</td></tr><tr><td>Zmijewski score (1984)</td><td class="n">0.745</td><td class="n">5%</td><td class="n">13%</td><td class="n">48%</td></tr></tbody></table></div>
+<p>At the same share of companies flagged as Altman's distress zone (50%), Faultline caught
+93.9% of bankruptcies against Altman's 85.9%.
+To catch as many as Altman, Faultline needed to flag 37% of companies instead of 50%.</p>
+<p>Adding auditor changes and late filings barely moved the result. Those events do carry warning signs on their own, but the financial statements already contain most of that information.</p></section>
+<section id="restatements"><h2>Restatements within two years</h2><p class="dim">A restatement here is an 8-K Item 4.02 notice telling investors not to rely on past financial statements.
+14,421 company-years with a Beneish score, 479 followed by a restatement notice.</p>
+<div class="tbl"><table><thead><tr><th>Model</th><th class="n">AUC</th><th class="n">Caught in top 5%</th><th class="n">Top 10%</th><th class="n">Top 20%</th></tr></thead><tbody>
+<tr><td>Faultline restatement model</td><td class="n">0.742</td><td class="n">16%</td><td class="n">27%</td><td class="n">50%</td></tr>
+<tr><td>Beneish M-Score</td><td class="n">0.521</td><td class="n">11%</td><td class="n">19%</td><td class="n">33%</td></tr>
+</tbody></table></div><p>Restatements are much harder to see coming than bankruptcies. Beneish's ranking was close to a coin flip in these years.</p></section>
+<section><h2>The classic scores on their own</h2><p class="dim">Hit rate: share of events where the latest score before it was flagged. Alarm rate: share of all company-years flagged.</p>
+<div class="tbl"><table><thead><tr><th>Test</th><th class="n">Events (with a score)</th><th class="n">Hit rate</th><th class="n">Alarm rate</th><th class="n">Lift</th></tr></thead><tbody><tr><td>altman z distress, bankruptcy 12to24m</td><td class="n">703 (418)</td><td class="n">83.7%</td><td class="n">49.2%</td><td class="n">1.7x</td></tr><tr><td>altman z2 distress, bankruptcy 12to24m</td><td class="n">703 (479)</td><td class="n">82.5%</td><td class="n">50.7%</td><td class="n">1.6x</td></tr><tr><td>altman z distress, bankruptcy 0to24m</td><td class="n">703 (477)</td><td class="n">89.1%</td><td class="n">49.2%</td><td class="n">1.8x</td></tr><tr><td>piotroski weak, bankruptcy 12to24m</td><td class="n">703 (257)</td><td class="n">40.5%</td><td class="n">17.9%</td><td class="n">2.3x</td></tr><tr><td>beneish flag, restatement 0to24m</td><td class="n">2,254 (555)</td><td class="n">25.9%</td><td class="n">13.7%</td><td class="n">1.9x</td></tr><tr><td>altman z distress, late 10k 0to24m</td><td class="n">11,155 (5,176)</td><td class="n">78.1%</td><td class="n">49.2%</td><td class="n">1.6x</td></tr></tbody></table></div></section>
+<section><h2>What happened to the stock</h2><p class="dim">Free prices for companies that no longer trade are not available, so this uses the market value of outside shareholders' stock reported on each 10-K cover page. The change is measured over a year that starts after the score was public. Bankruptcies count as -100%, companies that stopped filing without being bought as -50%, and buyouts are left out. Companies worth at least $10 million, filings from 2016 to 2022.</p><div class="tbl"><table><thead><tr><th>Group</th><th class="n">Company-years</th><th class="n">Median change</th><th class="n">Lost half or more</th><th class="n">Wiped out</th></tr></thead><tbody><tr><td>Faultline riskiest 10%</td><td class="n">2,394</td><td class="n">-13.0%</td><td class="n">33%</td><td class="n">10.2%</td></tr><tr><td>Faultline next 10%</td><td class="n">1,909</td><td class="n">-8.5%</td><td class="n">28%</td><td class="n">4.8%</td></tr><tr><td>Faultline safest 50%</td><td class="n">11,343</td><td class="n">+2.5%</td><td class="n">11%</td><td class="n">0.9%</td></tr><tr><td>Altman distress zone</td><td class="n">6,519</td><td class="n">-4.4%</td><td class="n">24%</td><td class="n">4.8%</td></tr><tr><td>Altman safe zone</td><td class="n">6,628</td><td class="n">+3.2%</td><td class="n">11%</td><td class="n">1.5%</td></tr></tbody></table></div><p>The typical flagged company lost value, and flagged companies were about three times as likely to lose half of it. The average was not lower, because a few flagged stocks rose enormously and new share issues raise market value. This is an approximation, not a trading test.</p></section>
+<section><h2>Quarterly updates</h2><p>A 10-K comes once a year; a 10-Q comes every quarter. At each of 99,584 10-Q filing dates
+(2016-2023), a model fed the 10-Q's balance sheet and trailing-twelve-month results ranked bankruptcies within two years with an
+AUC of 0.823, against 0.813 for the score from the last 10-K. Its riskiest 10% held
+50% of them, against 44%. The gain grows as the 10-K gets older
+(0.86 vs 0.85 when it is more than eight months old).
+Of 464 companies that went bankrupt, the 10-Q model placed 318 in the riskiest
+10% at some point, against 274, a median of 514 days before
+the filing against 496. Company pages show the 10-Q update when it is newer than the 10-K.</p></section>
+<section><h2>Accounting fraud</h2><p>The SEC names companies in Accounting and Auditing Enforcement Releases,
+usually years after the fact (a median of six years after the first misstated year). The test covers 95 companies'
+cases, 266 misstated company-years (2013-2019). A model that only knew the cases
+announced so far reached an AUC of 0.63 and its riskiest 10% held 24%
+of fraud years. The Beneish M-Score reached 0.58 and 16%.
+With hindsight (every case known today) the model reached 0.69. That is too weak to label named
+companies, so company pages list SEC cases as facts and show no fraud score.</p></section>
+<section><h2>The tone of the 10-K</h2><p>Does the way a 10-K is written add warning signal? Using the Loughran-McDonald finance word
+lists (research summaries of every 10-K, 1993-2025), the share of negative, uncertain, litigious and other words, length, complexity and
+how they changed from last year were added to the same walk-forward models. Bankruptcy: AUC 0.851 without them,
+0.843 with them. Restatements: 0.705 vs 0.693.
+SEC fraud cases: 0.615 vs 0.609. Tone alone carries some signal (negative words rank
+bankruptcies at 0.64), but the numbers already contain it. The word lists are licensed for research, so
+the live scores don't use them.</p></section>
+<section id="banks"><h2>Banks</h2><p>Banks are scored separately, from their quarterly FDIC call reports, with a stress index fixed
+before testing: the average of five percentiles (Texas ratio, held-to-maturity bond losses vs. equity, tangible capital, return on
+assets, uninsured deposit share). Tested on 517,669 bank reports since 2006 and 563 bank failures,
+with each report counted only after it was public:</p>
+<div class="tbl"><table><thead><tr><th>Failure within 12 months</th><th>AUC</th></tr></thead><tbody>
+<tr><td><b>Bank Stress Index (all five)</b></td><td class="n">0.92</td></tr>
+<tr><td>Texas ratio alone</td><td class='n'>0.95</td></tr><tr><td>Bond losses vs. equity alone</td><td class='n'>0.47</td></tr><tr><td>Tangible capital alone</td><td class='n'>0.92</td></tr><tr><td>Return on assets alone</td><td class='n'>0.92</td></tr><tr><td>Uninsured deposits alone</td><td class='n'>0.34</td></tr>
+</tbody></table></div>
+<p>The most stressed 10% of reports held 84% of the reports followed by a failure within a year. At their last
+report before closing, 473 of 563 failed banks were in the most stressed 10%.
+The Texas ratio alone ranks better overall (0.95), because most failures (2008-2011) came from bad loans. But it missed
+the 2023 failures: Silicon Valley Bank, Signature Bank and First Republic had almost no bad loans and ranked near the middle on it, while
+the index put all three in the most stressed 12% because of their bond losses and uninsured deposits. Bond losses and uninsured deposits
+did not predict earlier failures (AUC below 0.5): they matter for runs, which were rare before 2023. The index keeps them on purpose.
+For banks over $10 billion since 2012, the index reached an AUC of 0.83 and the Texas ratio
+alone 0.15, worse than a coin flip, because the large failures of that period were runs, not bad loans.</p>
+<p><b>Why bank pages show no single ranking.</b> Ranked against all banks, big healthy banks land near the top just for being big
+(the typical bank over $10 billion sits at the 82nd percentile). Ranked against banks of similar size (an AUC of 0.89),
+Silicon Valley Bank, Signature and First Republic fall to the 54th-65th percentile, because many large banks had bond losses and uninsured
+deposits in late 2022. Neither version is fair to print next to a named bank, and a wrong alarm about a bank can itself start a run, so
+bank pages show the five checks as facts, with classic warning lines, and the combined index stays a research result.
+<a href="banks/index.html">Bank stress check for every SEC-filing bank</a>.</p></section>
+<section><h2>A wider definition of failure</h2><p>Small companies often stop filing instead of filing for bankruptcy. Counting a company as failed if it filed for bankruptcy or stopped filing without being bought gives 1,278 events in the test years. Faultline ranked them with an AUC of 0.84, against 0.75 for Altman Z.</p></section>
+<section><h2>Limits</h2><p>Only formal bankruptcy filings count, so distressed sales and out-of-court restructurings are scored as misses.
+Companies that simply stop filing are not counted either way. About 40% of bankrupt companies had no score in the warning window,
+usually because they stopped filing or left out a needed number. Results come from one model setting that has not been tuned.</p></section></main>
+<footer>Faultline is research, not investment advice. Data: SEC EDGAR filings (free public data).
+Scores use only information that was public on each filing date.
+<a href="methodology.html">How it works</a> · <a href="api/index.html">Free data API</a> · <a href="about.html">About</a> ·
+Scores <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
+</div></body></html>
