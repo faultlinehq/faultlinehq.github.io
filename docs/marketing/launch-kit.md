@@ -32,7 +32,7 @@ that 10-K's score put in the riskiest 10% (the formal test). **69%** = the *last
 >
 > I built it with AI-assisted development, and I want honest feedback from someone who knows finance. Would you be willing to spend
 > 10 minutes on it? The best starting page is this one:
-> https://mahirzmansuri-hash.github.io/earnings-scanner/receipts.html
+> https://faultlinehq.github.io/receipts.html
 >
 > A few questions I'd love your take on:
 > 1. Is anything confusing or misleading?
@@ -102,7 +102,7 @@ It usually gets a kinder reception, but it's your call.
 
 **Title:** Show HN: Free bankruptcy-risk scores for every US public company, with a public track record
 
-**URL:** https://mahirzmansuri-hash.github.io/earnings-scanner/
+**URL:** https://faultlinehq.github.io/
 
 **First comment (post right after submitting):**
 > Hi HN. Faultline scores ~7,700 US public companies for bankruptcy risk from SEC filings and publishes how often the warnings

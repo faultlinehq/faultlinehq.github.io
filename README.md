@@ -2,7 +2,7 @@
 
 Bankruptcy and accounting-risk scores for US public companies, built from free SEC filings and tested against what actually happened.
 
-**Live site:** https://mahirzmansuri-hash.github.io/earnings-scanner/
+**Live site:** https://faultlinehq.github.io/
 
 ## What it does
 
@@ -40,7 +40,7 @@ For restatements (8-K Item 4.02 notices), Faultline's AUC is 0.74 against 0.52 f
 6. **Text.** SEC full-text search flags 10-Ks containing five warning phrases, with no document downloads.
 7. **Models.** Gradient-boosted trees (scikit-learn) on 46 point-in-time features, tested walk-forward by year. Percentiles ("riskier than X% of filers") compare each filing only with filings from the 365 days before it.
 8. **Site.** A Python script writes a static site (one page per company) that GitHub Pages serves. A GitHub Actions job rebuilds everything every Sunday.
-9. **Extras.** Alerts with RSS feeds for every company, a weekly email digest, a Receipts page (every recent bankruptcy and the score before it), five case studies (Sears, Bed Bath & Beyond, GE, Kraft Heinz, SVB) and a [free JSON API](https://mahirzmansuri-hash.github.io/earnings-scanner/api/index.html) with every score, no key needed.
+9. **Extras.** Alerts with RSS feeds for every company, a weekly email digest, a Receipts page (every recent bankruptcy and the score before it), five case studies (Sears, Bed Bath & Beyond, GE, Kraft Heinz, SVB) and a [free JSON API](https://faultlinehq.github.io/api/index.html) with every score, no key needed.
 
 ## Run it yourself
 

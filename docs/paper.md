@@ -161,4 +161,4 @@ When tested on all US filers with the failures included and only the information
 
 ## Data and code
 
-All code is at https://github.com/mahirzmansuri-hash/earnings-scanner. Scores and the data API are licensed CC BY 4.0. Results tables are in `vault/research/results.md`. The live site is https://mahirzmansuri-hash.github.io/earnings-scanner/.
+All code is at https://github.com/faultlinehq/faultlinehq.github.io. Scores and the data API are licensed CC BY 4.0. Results tables are in `vault/research/results.md`. The live site is https://faultlinehq.github.io/.

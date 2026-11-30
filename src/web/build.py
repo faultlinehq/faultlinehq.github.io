@@ -35,6 +35,8 @@ def txt(s):
 def money(x):
     if x is None or (isinstance(x, float) and math.isnan(x)):
         return "n/a"
+    if x == 0:
+        return "$0"
     a = abs(x)
     s = f"${a/1e9:,.1f}B" if a >= 1e9 else f"${a/1e6:,.1f}M" if a >= 1e6 else f"${a/1e3:,.0f}K"
     return ("-" if x < 0 else "") + s
@@ -79,7 +81,7 @@ def load(con):
       FROM risk r JOIN scores s USING (cik, period_end) JOIN annual_first a USING (cik, period_end)
       LEFT JOIN text_signals tx USING (cik, period_end)
       WHERE r.bankruptcy_risk IS NOT NULL)
-    SELECT r.* EXCLUDE (rn), coalesce(d.display_name, c.name) AS name, c.former_names, c.tickers, c.sic, c.sic_description, c.status,
+    SELECT r.* EXCLUDE (rn), coalesce(d.display_name, c.name) AS name, c.former_names, c.tickers, c.sic, replace(c.sic_description, 'Transmisison', 'Transmission') AS sic_description, c.status,
            c.last_10k, c.fiscal_year_end
     FROM r JOIN companies c USING (cik) LEFT JOIN display_names d USING (cik) WHERE rn = 1""").df()
     hist = con.execute("""
@@ -323,6 +325,21 @@ a.children[1].textContent=c.s==='inactive'?'stopped filing':'';out.appendChild(a
 </script>"""
 
 
+def short(s, n=34):
+    """Cut a long label at a word, with an ellipsis; the full text goes in a tooltip."""
+    s = txt(s)
+    if len(s) <= n:
+        return e(s)
+    cut = s.split(" (")[0].rstrip(", ")          # drop "(No Diagnostic ...)"-style asides first
+    cut = cut if len(cut) <= n else cut[:n].rsplit(" ", 1)[0].rstrip(",&- ")
+    return f'<span title="{e(s)}">{e(cut)}…</span>'
+
+
+def ticker(t):
+    t = (t or "").split(" | ")[0] if isinstance(t, str) else ""
+    return e(t) if t else '<span class="dim" title="Not in SEC\'s current ticker list, usually because the stock was delisted">none</span>'
+
+
 def table_rows(df, cols_fn):
     return "".join(cols_fn(r) for r in df.itertuples())
 
@@ -333,10 +350,14 @@ def home(latest, events, results, as_of):
     top10 = abl["4. + 10-K text signals (full)"]["caught_if_flag_top"]["top_10pct"]
     alt10 = abl["altman_z (lowest first)"]["caught_if_flag_top"]["top_10pct"]
     recent = latest[pd.to_datetime(latest["available_date"]) >= pd.Timestamp(as_of) - pd.Timedelta(days=400)]
-    top = recent.sort_values("bankruptcy_risk", ascending=False).head(40)
+    bk_all = events[events["event"] == "bankruptcy"].groupby("cik")["filed"].max()
+    already = recent["cik"].map(bk_all)
+    already = pd.to_datetime(already) >= pd.to_datetime(recent["available_date"])
+    n_since = int(already[recent["bankruptcy_risk"].rank(ascending=False) <= 40].sum())
+    top = recent[~already].sort_values("bankruptcy_risk", ascending=False).head(40)
     rows = table_rows(top, lambda r: (
-        f'<tr><td><a href="c/{r.cik}.html">{e(r.name)}</a></td><td class="mono">{e((r.tickers or "").split(" | ")[0]) if isinstance(r.tickers, str) else ""}</td>'
-        f'<td class="dim">{e(txt(r.sic_description)[:34])}</td><td class="d">{pd.Timestamp(r.available_date).date()}</td>'
+        f'<tr><td><a href="c/{r.cik}.html">{e(r.name)}</a></td><td class="mono">{ticker(r.tickers)}</td>'
+        f'<td class="dim">{short(r.sic_description)}</td><td class="d">{pd.Timestamp(r.available_date).date()}</td>'
         f'<td class="n">{money(r.revenue)}</td><td class="n">{r.bankruptcy_risk*100:.1f}%</td><td class="n">{num(r.z_score)}</td></tr>'))
     # recent bankruptcies: what did the out-of-sample score say 12-24 months before?
     bk = events[(events["event"] == "bankruptcy") & (pd.to_datetime(events["filed"]) >= pd.Timestamp(as_of) - pd.Timedelta(days=730))]
@@ -352,7 +373,7 @@ def home(latest, events, results, as_of):
             x = w.iloc[-1]
             seen.append((ev.cik, NAMES.get(ev.cik, ""), pd.Timestamp(ev.filed).date(), x.available_date, x.bankruptcy_pctile))
     seen_rows = "".join(f'<tr><td><a href="c/{c}.html">{e(n)}</a></td><td class="d">{f}</td><td class="d">{pd.Timestamp(a).date()}</td>'
-                        f'<td class="n">{p*100:.0f}</td><td>{reading(p)}</td></tr>' for c, n, f, a, p in seen)
+                        f'<td class="n">{min(int(p*100), 99)}</td><td>{reading(p)}</td></tr>' for c, n, f, a, p in seen)
     flagged = sum(p >= 0.8 for *_, p in seen)
     body = f"""<section><div class="label">Bankruptcy and accounting risk for {len(latest):,} US public companies</div>
 <h1>Warnings from SEC filings, <span class="hl">tested against what actually happened.</span></h1>
@@ -364,15 +385,22 @@ scores each one, and checks the scores against real bankruptcies and restatement
 <div class="stat"><span class="v">{top10*100:.0f}%</span>of companies that went bankrupt within two years of a filing were already in Faultline's riskiest 10%. Altman Z-Score's riskiest 10% held {alt10*100:.0f}%.</div>
 <div class="stat"><span class="v">{tr['faultline_auc']:.2f}</span>ranking accuracy (AUC) for bankruptcy, against {tr['altman']['auc']:.2f} for Altman Z. 0.5 is a coin flip.</div>
 <div class="stat"><span class="v">{tr['bankruptcies']}</span>bankruptcies in the test, across {tr['company_years']:,} company-years from {tr['test_years']}. The model never saw the years it was tested on.</div>
-</div><p class="note"><a href="track-record.html">Full results and method</a>. Counted as a bankruptcy: a company's 8-K Item 1.03 filing within 24 months.</p></section>
+</div><p>Accounting risk is scored too: for restatements (8-K Item 4.02 notices), Faultline's ranking accuracy is
+{results["restatement"]["faultline_auc"]:.2f} against {results["restatement"]["beneish"]["auc"]:.2f} for the Beneish M-Score.
+Restatements are much harder to predict than bankruptcies; <a href="track-record.html#restatements">see the results</a>.</p>
+<p class="note"><a href="track-record.html">Full results and method</a>. Counted as a bankruptcy: a company's 8-K Item 1.03 filing within 24 months.</p></section>
 <section><h2>Recent bankruptcies: did Faultline see them coming?</h2>
 <p class="dim">Every company that filed for bankruptcy in the last two years and had a score 12 to 24 months earlier. Misses are included.
-{flagged} of {len(seen)} were in the riskiest 20%.</p>
+{flagged} of {len(seen)} were in the riskiest 20% (percentile 80 or higher).</p>
 <div class="tbl"><table><thead><tr><th>Company</th><th>Bankruptcy filed</th><th>Score from 10-K filed</th><th class="n">Risk percentile</th><th>Reading</th></tr></thead>
 <tbody>{seen_rows}</tbody></table></div></section>
 <section><h2>Highest bankruptcy risk now</h2><p class="dim">Companies whose latest 10-K was filed in the past 13 months, ranked by Faultline's bankruptcy risk.</p>
 <div class="tbl"><table><thead><tr><th>Company</th><th>Ticker</th><th>Industry</th><th>10-K filed</th><th class="n">Revenue</th>
-<th class="n">Risk, 2 yrs</th><th class="n">Altman Z</th></tr></thead><tbody>{rows}</tbody></table></div>
+<th class="n">Bankruptcy chance, 2 yrs</th><th class="n">Altman Z</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="note">Bankruptcy chance, 2 yrs: the model's estimated chance that the company files for bankruptcy (8-K Item 1.03) within two years
+of this 10-K. Readings on company pages compare each filing with all filings of the past year: <b>High</b> is the riskiest 5%,
+<b>Elevated</b> the next 15% (riskiest 20%), <b>Normal</b> everything else.
+{f"{n_since} companies that would rank here have already filed for bankruptcy since their last 10-K, so they are left out; they are on the <a href='receipts.html'>Receipts</a> page." if n_since else ""}</p>
 <p class="note">A high score is a reason to read the filings closely, not a prediction that any single company will fail. Data as of {as_of}.</p></section>
 {SEARCH_JS.replace("ROOT", "")}"""
     return page("Faultline: bankruptcy and accounting risk from SEC filings", body,
@@ -448,7 +476,7 @@ are included. Banks, insurers and other financial companies are left out because
 {c['faultline_same_alarm_rate']['hit_rate']*100:.1f}% of bankruptcies against Altman's {c['altman']['hit_rate']*100:.1f}%.
 To catch as many as Altman, Faultline needed to flag {c['faultline_same_hit_rate']['alarm_rate']*100:.0f}% of companies instead of {c['altman']['alarm_rate']*100:.0f}%.</p>
 <p>Adding auditor changes and late filings barely moved the result. Those events do carry warning signs on their own, but the financial statements already contain most of that information.</p></section>
-<section><h2>Restatements within two years</h2><p class="dim">A restatement here is an 8-K Item 4.02 notice telling investors not to rely on past financial statements.
+<section id="restatements"><h2>Restatements within two years</h2><p class="dim">A restatement here is an 8-K Item 4.02 notice telling investors not to rely on past financial statements.
 {rs['company_years_with_beneish']:,} company-years with a Beneish score, {rs['restatements']} followed by a restatement notice.</p>
 <div class="tbl"><table><thead><tr><th>Model</th><th class="n">AUC</th><th class="n">Caught in top 5%</th><th class="n">Top 10%</th><th class="n">Top 20%</th></tr></thead><tbody>
 <tr><td>Faultline restatement model</td><td class="n">{rs['faultline_auc']:.3f}</td>{"".join(f'<td class="n">{x*100:.0f}%</td>' for x in rs['faultline_caught_if_flag_top'].values())}</tr>
@@ -579,7 +607,7 @@ small companies in trouble usually stop filing instead of filing for bankruptcy,
 from larger companies.</p>
 <h2>What the scores are not</h2><p>A score is a ranking of how a company's filings compare with the filings of companies that later failed
 or restated. It is not a forecast for any single company and not investment advice. Financial companies are not scored.</p>
-<h2>Paper and code</h2><p>A write-up of the method and results is in the <a href="Faultline-paper.pdf">research paper (PDF)</a>. The full pipeline is open source on <a href="https://github.com/mahirzmansuri-hash/earnings-scanner">GitHub</a>.</p></section>"""
+<h2>Paper and code</h2><p>A write-up of the method and results is in the <a href="Faultline-paper.pdf">research paper (PDF)</a>. The full pipeline is open source on <a href="https://github.com/faultlinehq/faultlinehq.github.io">GitHub</a>.</p></section>"""
     return page("Methodology · Faultline", body, "How Faultline turns SEC filings into bankruptcy and accounting-risk scores.", active="methodology.html")
 
 

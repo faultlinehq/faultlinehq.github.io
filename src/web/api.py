@@ -107,7 +107,7 @@ def write_api(site, latest, hist_by, rq_all, ev_by, why_by, aaer_by, receipts, a
     (root / "meta.json").write_text(json.dumps({"version": VERSION, "as_of": str(as_of), "fields": FIELDS,
                                                 "source": "SEC EDGAR (XBRL company facts, filing index); FDIC BankFind (bank checks)",
                                                 "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
-                                                "attribution": "Faultline (mahirzmansuri-hash.github.io/earnings-scanner)",
+                                                "attribution": "Faultline (faultlinehq.github.io)",
                                                 "docs": f"{SITE_URL}api/index.html"}, indent=1))
     ex = f"{SITE_URL}api/{VERSION}/c/320193.json"
     body = f"""<section><h1>Free data API</h1>
@@ -132,7 +132,7 @@ are looked up by SEC CIK (find it on any company page). Banks and insurers are n
 if you use it, please link back to Faultline.</p>
 <h2>License</h2><p>Faultline's scores and this API are licensed under
 <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 (CC BY 4.0)</a>: you may share and adapt them for
-any purpose, including commercially, if you credit "Faultline (mahirzmansuri-hash.github.io/earnings-scanner)" and say if you changed
+any purpose, including commercially, if you credit "Faultline (faultlinehq.github.io)" and say if you changed
 anything. The underlying SEC and FDIC data are U.S. government public data.</p></section>"""
     ld = {"@context": "https://schema.org", "@type": "Dataset", "name": "Faultline bankruptcy and accounting-risk scores",
           "description": "Point-in-time bankruptcy and restatement risk scores, Altman Z, Piotroski F and Beneish M scores for US public "

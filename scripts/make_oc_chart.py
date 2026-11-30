@@ -65,7 +65,7 @@ def main():
     for k, line in enumerate([
             "Data: SEC EDGAR (XBRL financials; bankruptcy = 8-K Item 1.03). Model: gradient-boosted trees, walk-forward (each year trained only on earlier outcomes).",
             f"{len(rows) - len(s)} more bankrupt companies had no score in the 13 months before (mostly banks/insurers, or no XBRL data).",
-            "Chart: Python + Pillow. Faultline (free): mahirzmansuri-hash.github.io/earnings-scanner"]):
+            "Chart: Python + Pillow. Faultline (free): faultlinehq.github.io"]):
         d.text((80, 895 + 32 * k), line, font=font("sans", 21), fill=INK2)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     img.save(OUT, optimize=True)
