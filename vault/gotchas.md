@@ -60,3 +60,18 @@ Traps that cost time once. Format: **symptom** → cause → fix.
 - **Symptom:** same input files, different AUC (0.848 vs 0.851) after a rebuild.
 - **Cause:** ORDER BY without a final unique key in window functions (annual.py) and arg_min with tied dates (text_signals.py); DuckDB breaks ties arbitrarily.
 - **Fix:** always end ORDER BY / arg_min keys with a unique column (value, form, accession). Test: run the full update twice and hash every table (scratch script in the build log).
+
+## Moving a repo kills its GitHub Pages address
+- **Symptom:** after transferring the repo to the faultlinehq org, the old site URL (in emails and the Reddit post) returned 404.
+- **Cause:** GitHub redirects git URLs after a transfer, but not Pages websites.
+- **Fix:** a tiny repo with the old name (`mahirzmansuri-hash/earnings-scanner`) serving `redirect-old-address/` (index.html + 404.html forward every path to the same page on faultlinehq.github.io). Keep it forever.
+
+## New GitHub orgs block outside apps, and this Mac's saved login is personal-only
+- **Symptom:** 403 pushing to faultlinehq; Composio got "OAuth App access restrictions".
+- **Cause:** new orgs restrict third-party apps by default; the Mac's saved git login only covers the personal account.
+- **Fix:** Composio was granted org access (user settings → Authorized OAuth Apps → Grant). Publishing now runs through the repo's own workflow.
+
+## "Highest risk now" listed companies that had already gone bankrupt
+- **Symptom:** an outside reviewer saw Sleep Number, Trinseo, Inotiv in the "now" list and in the bankruptcy table.
+- **Cause:** the list ranked each company's latest 10-K without checking for a later 8-K Item 1.03.
+- **Fix:** drop companies with a bankruptcy filed on/after their latest 10-K; a note counts them and links to Receipts. Also: SEC's own industry list says "Transmisison" (fixed on display); SEC drops tickers of delisted stocks (shown as "none").

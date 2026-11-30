@@ -89,3 +89,8 @@ One entry per decision: what we chose, why, and what we gave up. Newest at the b
 - **What:** five checks per bank from FDIC call reports; combined index only as research; pages show facts + classic lines.
 - **Why:** SEC XBRL data covered only 11 testable failures; FDIC covers all 563. Both ways of ranking a named bank misled in testing (size bias vs. 2023 cases looking ordinary among big banks), and a wrong alarm can start a run.
 - **Trade-off:** no headline number for banks; readers must look at five values.
+
+## 2026-11-29: Site moved to faultlinehq.github.io
+- **What:** free GitHub org `faultlinehq`; repo renamed `faultlinehq.github.io` so the site sits at the root address.
+- **Why:** "mahirzmansuri-hash.github.io/earnings-scanner" looked like a class project. A custom domain costs ~$10-15/yr, over the $0 budget; the org is free.
+- **Trade-off:** one extra redirect repo to keep alive; Search Console needs the new address added as a property.
