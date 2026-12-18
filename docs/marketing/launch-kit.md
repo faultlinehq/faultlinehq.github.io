@@ -105,7 +105,7 @@ It usually gets a kinder reception, but it's your call.
 **URL:** https://faultlinehq.github.io/
 
 **First comment (post right after submitting):**
-> Hi HN. Faultline scores 7,698 US public companies for bankruptcy risk from SEC filings and publishes how often the warnings
+> Hi HN. Faultline scores 7,701 US public companies for bankruptcy risk from SEC filings and publishes how often the warnings
 > came true. No sign-up; it's a static site rebuilt every week by GitHub Actions.
 >
 > How it works: XBRL financial data from SEC EDGAR, stored point-in-time (each number dated by its filing date, first-filed values
@@ -114,14 +114,14 @@ It usually gets a kinder reception, but it's your call.
 > measuring the change.
 >
 > Track record (2016-2023 test years): AUC 0.85 vs 0.71 for the Altman Z-Score. The Receipts page lists every bankruptcy in the
-> last 12 months and what the model said before; 29 of 39 were already in the riskiest 10%. What didn't work is on the site too:
+> last 12 months and what the model said before; 28 of 40 were already in the riskiest 10%. What didn't work is on the site too:
 > fraud prediction (AUC 0.63) wasn't good enough to publish. A separate restatement model ranks companies that later admit
 > accounting errors (8-K Item 4.02) at AUC 0.74, vs 0.52 for the Beneish M-Score.
 >
 > I built this with AI-assisted development as a student project and would love criticism, especially on the methodology.
 > There's also an RSS feed for every company and a weekly digest.
 
-**Timing:** a weekday, around 8-10am US Eastern. Numbers re-checked against the live site on 2026-12-01.
+**Timing:** a weekday, around 8-10am US Eastern. Numbers re-checked against the live site on 2026-12-18 (data as of 2026-12-11).
 
 ---
 
