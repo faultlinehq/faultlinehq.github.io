@@ -290,3 +290,12 @@ Next session ideas:
 - Checked 44 companies' numbers against their real 10-Ks. No wrong numbers.
 - Weekly run now survives outside outages (uses last good results).
 - Bank checks added to the free API.
+
+## Launch and new address (Nov 29 - Dec 1)
+- Posted on two Reddit groups. Almost no views (new account).
+- Site moved to faultlinehq.github.io. Looks more official, still free.
+- Old link still works. It forwards to the new one.
+- Fixed outside feedback: no already-bankrupt companies in the "riskiest now" list, typos, labels.
+- Added the site to Google Search Console.
+- Rebuilt the paper PDF with the new link.
+- Drafted a Show HN post and a teacher review email.

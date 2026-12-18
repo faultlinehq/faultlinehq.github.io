@@ -199,3 +199,10 @@ One entry per session, newest at the bottom. Each entry must be enough to resume
 - **Reddit:** connected via Composio; rules fetch rate-limited (429); post waits for Mahir's approval and a warmed-up account.
 - **Researched:** no free daily prices for dead stocks (EODHD free tier ~20 calls/day); JEI student journal ($35-49 fee, needs adult senior author).
 - **Next:** Reddit post (approval), public GoatCounter dashboard (Mahir flips setting), 10-K meaning study (needs plan approval).
+
+## 2026-11-29 to 2026-12-01: Launch posts, new address, feedback fixes
+- **Did:** Reddit posts on r/dataisbeautiful (chart + source comment) and r/SideProject. Moved the site to a free GitHub org: https://faultlinehq.github.io/ (repo `faultlinehq/faultlinehq.github.io`). Old address forwards every page via a redirect repo (`redirect-old-address/`). Fixed outside feedback: already-bankrupt companies hidden from the "riskiest now" list (8 removed, with a note), SEC typo "Transmisison", `$0` instead of `$0K`, long industry names cut cleanly, "none" for delisted tickers, band labels explained, restatement result (0.74 vs Beneish 0.52) on the home page. Search Console property + sitemap added. Paper PDF/HTML rebuilt with the new address. Show HN draft numbers re-checked against the live site (7,698 companies, Receipts 29/39). Teacher-review email drafted in Gmail (link to paper PDF).
+- **Decisions:** free org address instead of a paid domain ($0 budget). Publish through the repo's own workflow or Composio (this Mac's saved git login can't push to the org).
+- **Bugs:** GitHub Pages doesn't redirect after a repo transfer (fixed with redirect repo). New orgs block OAuth apps until approved.
+- **Results:** Reddit posts got almost no reach (scores 0 and 1, no outside comments): new-account filter.
+- **Next:** Show HN (Mahir makes an HN account, approves text); teacher review; mentor reply; GoatCounter public dashboard.
