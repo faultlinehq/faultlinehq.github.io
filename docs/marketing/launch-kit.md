@@ -100,6 +100,8 @@ It usually gets a kinder reception, but it's your call.
 
 ## 4. Show HN (post the site, not the newsletter; no asking friends to upvote)
 
+**Blocked for new accounts (2026-12-18):** HN is temporarily limiting Show HN to users with some history. Account made Dec 18; build history by reading and leaving real comments, then retry in a few weeks. Do not repost it as a plain link to get around the limit.
+
 **Title:** Show HN: Bankruptcy-risk scores for US public companies, with a track record (HN max 80 characters)
 
 **URL:** https://faultlinehq.github.io/
