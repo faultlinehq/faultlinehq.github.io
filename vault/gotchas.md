@@ -75,3 +75,8 @@ Traps that cost time once. Format: **symptom** → cause → fix.
 - **Symptom:** an outside reviewer saw Sleep Number, Trinseo, Inotiv in the "now" list and in the bankruptcy table.
 - **Cause:** the list ranked each company's latest 10-K without checking for a later 8-K Item 1.03.
 - **Fix:** drop companies with a bankruptcy filed on/after their latest 10-K; a note counts them and links to Receipts. Also: SEC's own industry list says "Transmisison" (fixed on display); SEC drops tickers of delisted stocks (shown as "none").
+
+## Mac can't push to the faultlinehq org (fixed 2026-12-18)
+- **Symptom:** `git push` → 403 "Permission denied to mahirzmansuri-hash".
+- **Cause:** the saved Mac login was a token limited to the old personal repo.
+- **Fix:** `git config credential.useHttpPath true` (separate saved login per repo) + a classic token with only `public_repo`, expires 2027-01-17. When it expires, make a new one and push once to save it.
