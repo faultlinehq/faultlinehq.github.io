@@ -80,7 +80,7 @@ FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox
 
 # Visitor counting (both public values, not secrets). Empty = nothing added to the pages.
 GOATCOUNTER_CODE = "earnings-scanner"      # the "code" from your GoatCounter site, e.g. "faultline" for faultline.goatcounter.com
-STATS_PUBLIC = False       # True once the GoatCounter dashboard is set to public (Settings -> allow anyone to view)
+STATS_PUBLIC = True        # True once the GoatCounter dashboard is set to public (Settings -> allow anyone to view)
 GOOGLE_VERIFY = "0y-kCoVvvh4MC3Wdy95sWzlH9-NbOiAGvy2Z5zdPrm0"         # Search Console "HTML tag" method: just the content="..." value
 
 
