@@ -100,7 +100,7 @@ It usually gets a kinder reception, but it's your call.
 
 ## 4. Show HN (post the site, not the newsletter; no asking friends to upvote)
 
-**Title:** Show HN: Free bankruptcy-risk scores for every US public company, with a public track record
+**Title:** Show HN: Bankruptcy-risk scores for US public companies, with a track record (HN max 80 characters)
 
 **URL:** https://faultlinehq.github.io/
 
