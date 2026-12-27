@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://faultlinehq.github.io/sitemap.xml
