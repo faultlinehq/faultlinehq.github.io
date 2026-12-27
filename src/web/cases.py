@@ -13,7 +13,7 @@ CASES = [
     {"slug": "sears", "cik": 1310067, "name": "Sears Holdings", "tag": "Caught early, stayed flagged",
      "lede": "Every 10-K and 10-Q Sears filed from 2016 on was in the riskiest 10% of filers. It filed for bankruptcy in October 2018."},
     {"slug": "bed-bath-beyond", "cik": 886158, "name": "Bed Bath & Beyond", "tag": "Altman said safe",
-     "lede": "The Altman Z-Score put Bed Bath & Beyond in its safe zone every year until a year before it went bankrupt. Faultline's score climbed for six straight years."},
+     "lede": "The Altman Z-Score put Bed Bath & Beyond in its safe zone every year until a year before it went bankrupt. Faultline's score climbed sharply over the same years."},
     {"slug": "general-electric", "cik": 40545, "name": "General Electric", "tag": "Big losses, no bankruptcy",
      "lede": "GE lost $22 billion in 2018, but Faultline kept it out of the riskiest 20% in every 10-K, and it never went bankrupt. It also had an SEC accounting case the scores missed."},
     {"slug": "kraft-heinz", "cik": 1637459, "name": "Kraft Heinz", "tag": "Altman's false alarm",
@@ -64,7 +64,7 @@ consistent. Sears stayed flagged for almost three years, through store closures 
     if slug == "bed-bath-beyond":
         return f"""
 <h2>What the scores said</h2>
-<ul><li><b>Faultline</b> climbed every year: riskier than {f.pct("2016-04-26")} of filers in April 2016, {f.pct("2019-04-30")} in 2019,
+<ul><li><b>Faultline</b> climbed sharply: riskier than {f.pct("2016-04-26")} of filers in April 2016, {f.pct("2019-04-30")} in 2019,
 {f.pct("2021-04-22")} in April 2021 (two years before the bankruptcy) and {f.pct("2022-04-21")} in April 2022. Its 10-Qs were in
 the riskiest 5% from September 2021 on.</li>
 <li><b>Altman Z-Score</b> said <b>safe</b> (above 3) in every 10-K through April 2022: {f.z("2016-04-26")} in 2016 and still {f.z("2022-04-21")}
