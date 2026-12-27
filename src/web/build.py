@@ -469,7 +469,9 @@ def track_record(results):
     body = f"""<section><h1>Track record</h1><p class="dim">Full write-up: <a href="Faultline-paper.pdf">research paper (PDF)</a>. Stories behind the numbers:
 <a href="research/index.html">case studies</a> (Sears, Bed Bath &amp; Beyond, GE, Kraft Heinz, SVB) and <a href="receipts.html">Receipts</a>.</p><p>Every number here comes from a test where the model was trained only on years whose
 outcomes were already known, then scored years it had never seen ({c['test_years']}). Companies that later failed or stopped filing
-are included. Banks, insurers and other financial companies are left out because these scores were not built for them.</p></section>
+are included. Banks, insurers and other financial companies are left out because these scores were not built for them.</p>
+<p class="dim">The models are retrained every week on refreshed SEC data, so these figures can move by a point or two. The research paper reports a fixed
+snapshot from November 2026.</p></section>
 <section><h2>Bankruptcy within two years</h2><p class="dim">{c['company_years']:,} company-years with an Altman score, {c['bankruptcies']} followed by a bankruptcy filing.</p>
 <div class="tbl"><table><thead><tr><th>Model</th><th class="n">AUC</th><th class="n">Caught in top 5%</th><th class="n">Top 10%</th><th class="n">Top 20%</th></tr></thead><tbody>{ab}</tbody></table></div>
 <p>At the same share of companies flagged as Altman's distress zone ({c['altman']['alarm_rate']*100:.0f}%), Faultline caught
@@ -772,7 +774,7 @@ bankruptcy-risk score before the filing. Misses included. Data as of {pd.Timesta
 <p class="note">How to read this: each score came from a model trained only on outcomes known before that year (walk-forward),
 using filings public at the time. The site itself launched in November 2026, so older scores are what the method would have
 shown then, not screenshots. Bankruptcy filings come from SEC's 8-K item tags; we read each one and left out
-{len(not_bankruptcy)} tagged filing(s) whose text was not about a bankruptcy. Companies with no score are mostly banks and insurers (not scored) or filers without XBRL financials.
+{len(not_bankruptcy)} tagged filings since 2009 that were not about a bankruptcy, or where only a subsidiary filed and not the listed company. Companies with no score are mostly banks and insurers (not scored) or filers without XBRL financials.
 "Riskiest 10%" compares each score with all scores filed in the 365 days up to it, never later ones. Research, not investment advice.
 See the <a href="track-record.html">full track record</a> for every year since 2016.</p></section>"""
     (SITE / "receipts.html").write_text(page("Receipts: what Faultline said before each bankruptcy", body,
