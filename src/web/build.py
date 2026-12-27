@@ -95,7 +95,7 @@ def load(con):
     return latest, hist, events, accn, as_of
 
 
-EVENT_WORDS = {"bankruptcy": "Bankruptcy filing (8-K Item 1.03)", "non_reliance": "Restatement notice (8-K Item 4.02)",
+EVENT_WORDS = {"bankruptcy": "Bankruptcy filing", "non_reliance": "Restatement notice (8-K Item 4.02)",
                "auditor_change": "Auditor change (8-K Item 4.01)", "late_10k": "Late annual report (NT 10-K)",
                "amended_10k": "Amended annual report (10-K/A)", "change_in_control": "Change in control (8-K Item 5.01)",
                "deregistration": "Ended SEC registration (Form 15)"}
@@ -360,13 +360,14 @@ def home(latest, events, results, as_of):
         f'<td class="dim">{short(r.sic_description)}</td><td class="d">{pd.Timestamp(r.available_date).date()}</td>'
         f'<td class="n">{money(r.revenue)}</td><td class="n">{r.bankruptcy_risk*100:.1f}%</td><td class="n">{num(r.z_score)}</td></tr>'))
     # recent bankruptcies: what did the out-of-sample score say 12-24 months before?
-    bk = events[(events["event"] == "bankruptcy") & (pd.to_datetime(events["filed"]) >= pd.Timestamp(as_of) - pd.Timedelta(days=730))]
-    bk = bk.sort_values("filed").drop_duplicates("cik", keep="first")
+    bk = case_starts(events)
+    bk = bk[bk["filed"] >= pd.Timestamp(as_of) - pd.Timedelta(days=730)].sort_values("filed").drop_duplicates("cik")
     seen = []
     for ev in bk.itertuples():
         h = HIST.get(ev.cik)
         if h is None:
             continue
+        h = h.dropna(subset=["bankruptcy_pctile"])      # some years have only a restatement score
         w = h[(pd.to_datetime(h["available_date"]) <= pd.Timestamp(ev.filed) - pd.Timedelta(days=365)) &
               (pd.to_datetime(h["available_date"]) >= pd.Timestamp(ev.filed) - pd.Timedelta(days=730))]
         if len(w):
@@ -499,7 +500,8 @@ the filing against {qr['lead_time']['last_10k']['median_days_before_bankruptcy']
 usually years after the fact (a median of six years after the first misstated year). The test covers {fr['real_time']['fraud_companies']} companies'
 cases, {fr['real_time']['fraud_company_years']} misstated company-years ({fr['test_fiscal_years']}). A model that only knew the cases
 announced so far reached an AUC of {fr['real_time']['faultline_auc']:.2f} and its riskiest 10% held {fr['real_time']['faultline_top10']*100:.0f}%
-of fraud years. The Beneish M-Score reached {fr['real_time']['beneish']['auc']:.2f} and {fr['real_time']['beneish']['top10']*100:.0f}%.
+of fraud years. On the company-years that also have a Beneish M-Score, the model ranked no better than Beneish
+(AUC {fr['real_time']['beneish']['faultline_auc_same_rows']:.2f} vs {fr['real_time']['beneish']['auc']:.2f}).
 With hindsight (every case known today) the model reached {fr['hindsight_cv']['faultline_auc']:.2f}. That is too weak to label named
 companies, so company pages list SEC cases as facts and show no fraud score.</p></section>
 <section><h2>The tone of the 10-K</h2><p>Does the way a 10-K is written add warning signal? Using the Loughran-McDonald finance word
@@ -578,8 +580,9 @@ are kept separately and never used in tests. A number that first appeared in a l
 different revenue figures, it keeps the one where revenue minus cost of goods equals gross profit. Five companies were checked by hand
 against their 10-Ks (Apple, Sears, General Mills, SVB, Conagra), and all matched.</p>
 <h2>Checking the outcomes</h2><p>Bankruptcies come from 8-K filings tagged Item 1.03, but filers sometimes tag the wrong item. Faultline
-reads the text of every bankruptcy-tagged 8-K and drops the ones that never mention a bankruptcy: 17 of 2,139 since 2009 (for example,
-a 2011 Duke Energy 8-K). <a href="receipts.html">Receipts</a> lists every recent bankruptcy and what the score said before it.</p>
+reads the text of every bankruptcy-tagged 8-K and drops the ones that never mention a bankruptcy (for example, a 2011 Duke Energy 8-K),
+the ones where only a subsidiary or parent filed (FirstEnergy, 2018), and the ones about leaving a bankruptcy that began before 2009. It
+adds real bankruptcies that were announced another way, such as Toys R Us. <a href="receipts.html">Receipts</a> lists every recent bankruptcy and what the score said before it.</p>
 <h2>Percentiles</h2><p>"Riskier than X% of filers" compares a filing only with the filings made in the 365 days before it, never with
 later ones, so the comparison uses only what was public at the time.</p>
 <h2 id="banks">Banks</h2><p>The company scores don't fit banks (deposits are debts by design), so banks get five checks from the quarterly
@@ -705,14 +708,27 @@ the <a href="../track-record.html">track record</a>. Research, not investment ad
         root="../", active="track-record.html", image="research/bankruptcy-ranks.png"))
 
 
+CASE_GAP = 730    # days without a bankruptcy 8-K before the next one counts as a new case
+
+
+def case_starts(events):
+    """The first bankruptcy filing of each case, for every company."""
+    bk = events[events["event"] == "bankruptcy"].copy()
+    bk["filed"] = pd.to_datetime(bk["filed"])
+    bk = bk.sort_values(["cik", "filed", "accn"])
+    gap = bk.groupby("cik")["filed"].diff()
+    return bk[gap.isna() | (gap > pd.Timedelta(days=CASE_GAP))]
+
+
 def receipts_rows(events, timeline, as_of, days=365, max_age=400, not_bankruptcy=frozenset()):
-    """Every company whose first bankruptcy filing in the window came after a Faultline score, with that last score.
+    """Every company whose bankruptcy case began in the window, with Faultline's last score before it.
+    A case often has several 8-Ks (petition, plan, court approval). The case is dated by its FIRST 8-K, found before cutting
+    to the window, so a follow-up filing never looks like a new bankruptcy. A gap over CASE_GAP days starts a new case.
     Scores are walk-forward: each comes from a model trained only on outcomes known before that year."""
     as_of = pd.Timestamp(as_of)
-    bk = events[(events["event"] == "bankruptcy") & ~events["accn"].isin(not_bankruptcy)].copy()   # src/pipeline/verify_bk.py
-    bk["filed"] = pd.to_datetime(bk["filed"])
-    bk = bk[(bk["filed"] > as_of - pd.Timedelta(days=days)) & (bk["filed"] <= as_of)]
-    bk = bk.sort_values(["cik", "filed", "accn"]).drop_duplicates("cik")
+    real = events[~events["accn"].isin(not_bankruptcy)]                         # src/pipeline/verify_bk.py
+    bk = case_starts(real[pd.to_datetime(real["filed"]) <= as_of])
+    bk = bk[bk["filed"] > as_of - pd.Timedelta(days=days)].drop_duplicates("cik")
     tl = {k: g for k, g in timeline.groupby("cik")}
     out = []
     for r in bk.itertuples():
@@ -774,7 +790,7 @@ bankruptcy-risk score before the filing. Misses included. Data as of {pd.Timesta
 <p class="note">How to read this: each score came from a model trained only on outcomes known before that year (walk-forward),
 using filings public at the time. The site itself launched in November 2026, so older scores are what the method would have
 shown then, not screenshots. Bankruptcy filings come from SEC's 8-K item tags; we check the text of each one and left out
-{len(not_bankruptcy)} tagged filings since 2009 that were not about a bankruptcy, or where only a subsidiary filed and not the listed company. Companies with no score are mostly banks and insurers (not scored) or filers without XBRL financials.
+{len(not_bankruptcy)} tagged filings since 2009 that were not about a bankruptcy, or where only a related company filed and not the listed one, or that only ended an old case. Companies with no score are mostly banks and insurers (not scored) or filers without XBRL financials.
 "Riskiest 10%" compares each score with all scores filed in the 365 days up to it, never later ones. Research, not investment advice.
 See the <a href="track-record.html">full track record</a> for every year since 2016.</p></section>"""
     (SITE / "receipts.html").write_text(page("Receipts: what Faultline said before each bankruptcy", body,

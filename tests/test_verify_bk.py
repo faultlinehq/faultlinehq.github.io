@@ -27,4 +27,4 @@ def test_subsidiary_only_filings_are_sent_for_review():
 
 def test_reviewed_list_is_well_formed():
     d = json.loads(SUBSIDIARY.read_text())
-    assert len(d) >= 25 and all(len(a) == 20 and ": " in why for a, why in d.items())
+    assert len(d) >= 25 and all(len(a.split("/")[0]) == 20 and ": " in why for a, why in d.items())

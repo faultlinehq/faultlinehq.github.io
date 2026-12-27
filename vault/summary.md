@@ -3,7 +3,7 @@
 ## Where things stand (Dec 27, 2026)
 Current numbers (some older lines below have earlier versions):
 - 15,686 companies, 10,349 dead or gone. 1,117 bankrupt companies after the label checks.
-- Bankruptcy model: AUC 0.86 vs Altman 0.71. Riskiest 10% catches 55% (Altman 13%).
+- Bankruptcy model: AUC 0.86 vs Altman 0.72. Riskiest 10% catches 55% (Altman 14%).
 - Since 2017, 70% of bankruptcies (325 of 467) were in our riskiest 10% at the last score.
 - Receipts (last 12 months): 28 of 40 on the live site.
 - The live site retrains weekly, so its numbers can differ from the paper by a point or two (live now: AUC 0.85, top 10% catches 54%).
@@ -312,3 +312,10 @@ Next session ideas:
 - Retrained. Accuracy went up a little: AUC 0.85 to 0.86, top 10% catch 52% to 55%.
 - Updated the paper, PDF, README, chart and website.
 - Explained on the site why numbers move a little each week.
+
+## Data fixes (Dec 27, later)
+- Removed 89 more wrong bankruptcies, like FirstEnergy. Added 25 missing ones, like Toys R Us.
+- $0 market values now count as missing. Altman looks a little better.
+- Updated the README, paper, PDF, charts and case studies on the Mac.
+- Fraud model is no better than Beneish on the same companies. The text now says so.
+- Mahir reviewed it, then it went to GitHub and the live site.

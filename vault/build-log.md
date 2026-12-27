@@ -220,3 +220,10 @@ One entry per session, newest at the bottom. Each entry must be enough to resume
 - **Limits:** a text search can miss cases; a few filings couldn't be downloaded and stay counted.
 - **Next:** Show HN mid-January; new GitHub token before 2027-01-17.
 - **Live check (data as of 2026-12-23):** Kartoon and Cambium gone, Receipts 28 of 40, AUC 0.85, riskiest 10% 54%, PDF matches the repo. Found and fixed a missing library (`pypdfium2`) that made the weekly run skip the SEC fraud-case refresh.
+
+## 2026-12-27 (later): Data fixes carried into the README, paper and charts
+- **Did:** earlier today: removed 89 more wrongly labelled companies, added 25, fixed Receipts dates, $0 market values now missing, retrained. This session: reran the 10-K tone test on the new labels; updated README, paper (md, HTML, PDF), figure 1, the bankruptcy-rank chart, the link-preview image and the case studies; rebuilt the local site. Numbers in `vault/research/results.md`.
+- **Found:** GE is no longer flagged (36th percentile in 2019; the old page called it a false alarm), so its case study was rewritten. Sears is still flagged, at 93% in 2018.
+- **Corrected claim:** the fraud model is no better than Beneish on the same companies (0.56 vs 0.58). The old "0.63 vs 0.58" compared different companies.
+- **State:** 58 tests pass. Reviewed by Mahir, committed to main, published through the "Weekly update" workflow (fresh SEC data, so live numbers can differ slightly from the paper).
+- **Next:** `docs/marketing/launch-kit.md` still quotes the old numbers: update it before posting. Still open: the late-2015 search gap, private files on GitHub.

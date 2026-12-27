@@ -123,7 +123,7 @@ Fixes: model input had 194 duplicate rows (fiscal-year changes matched two prior
 - **Stocks:** riskiest 10% median -12.4% vs safest half +2.4%; lost half 32.0% vs 11.2%; wiped out 10.1% vs 1.0%; gap held 5 of 7 years.
 - **Receipts (after retrain):** since 2017, 328 of 475 (69%) in the riskiest 10% at the last score, 3.6% in the safer half; last 12 months 28 of 39. Before the label fix: 338 (71%) and 30 of 39; companies sitting right at the 90% line flip with small model changes.
 
-## Dec 27, 2026: subsidiary-only bankruptcies removed (current numbers)
+## Dec 27, 2026: subsidiary-only bankruptcies removed (superseded by the next section)
 - 38 more filings dropped from the November snapshot (39 with Kartoon, Dec 2026). Bankrupt companies: 1,117.
 - **Bankruptcy, 2016-2023:** 25,215 company-years, 526 bankruptcies. AUC 0.856 vs Altman 0.707, Ohlson 0.718, Zmijewski 0.744. Riskiest 5/10/20%: 37/55/73% (Altman 6/13/37%). At Altman's 50% alarm rate: 94.1% vs 85.7%; alarm rate to match: 34.1%.
 - **Ablation:** classic parts 0.836; + size & fundamentals 0.853; + events 0.850; + text 0.856; v2 0.856; events only 0.633; text only 0.632.
@@ -131,3 +131,15 @@ Fixes: model input had 194 duplicate rows (fiscal-year changes matched two prior
 - **Distress exit:** 0.837 vs 0.749. **Restatement:** 0.742 (0.740 without text) vs Beneish 0.521. **Tone test:** 0.857 -> 0.850.
 - **Stocks:** riskiest 10% median -11.1% vs +2.5%; lost half 31.5% vs 11.3%; wiped out 10.3% vs 1.1%; 5 of 7 years.
 - **Since 2017:** 325 of 467 (70%) in the riskiest 10% at the last score, 3.4% in the safer half.
+
+## Dec 27, 2026 (later): full label fix + $0 market values missing (current numbers)
+- Bankruptcy-tagged 8-Ks: 2,139, 190 dropped (115 companies left with no bankruptcy of their own). 24 companies added that had no 8-K Item 1.03. Bankrupt companies: 1,053. Part of the late-2015 text search did not load.
+- Public float: $0 and unit errors count as missing; 88% of 10-Ks since 2012 have a usable value.
+- **Bankruptcy, 2016-2023:** 23,842 company-years, 481 followed by a bankruptcy (320 companies). AUC 0.861 vs Altman 0.725, Ohlson 0.725, Zmijewski 0.748; all scored filings 0.832. Riskiest 5/10/20%: 38/55/74% (Altman 5/14/39%). At Altman's 49% alarm rate: 95.0% vs 87.1%; alarm rate to match: 34.0%.
+- **Ablation:** classic parts 0.842; + size & fundamentals 0.859; + events 0.859; + text 0.861; v2 0.859; events only 0.652; text only 0.634.
+- **Quarterly (100,008 dates):** 0.824 / 0.840 / 0.850; riskiest 10% 47/53/53%; warned 262 vs 316 of 432; median 509 vs 555 days.
+- **Distress exit:** 1,095 events, 0.840 vs 0.761. **Restatement:** 0.738 (0.739 without text) vs Beneish 0.521.
+- **Fraud, real time:** 0.623. On the same rows as Beneish: 0.561 vs 0.578, so no better than Beneish.
+- **Tone test (rerun):** bankruptcy 0.861 -> 0.861; restatement 0.706 -> 0.693; fraud 0.611 -> 0.615.
+- **Stocks:** riskiest 10% median -10.7% vs +1.8%; lost half 31.9% vs 10.7%; wiped out 10.2% vs 0.6%; 5 of 7 years.
+- **Since 2017:** 312 of 444 (70%) in the riskiest 10% at the last score, 2.5% in the safer half; 81 more had no score.

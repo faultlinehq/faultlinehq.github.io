@@ -11,13 +11,13 @@ from src.web.style import page
 
 CASES = [
     {"slug": "sears", "cik": 1310067, "name": "Sears Holdings", "tag": "Caught early, stayed flagged",
-     "lede": "Every 10-K and 10-Q Sears filed from 2016 on was among the riskiest few percent of filers. It filed for bankruptcy in October 2018."},
+     "lede": "Every 10-K and 10-Q Sears filed from 2016 on was in the riskiest 10% of filers. It filed for bankruptcy in October 2018."},
     {"slug": "bed-bath-beyond", "cik": 886158, "name": "Bed Bath & Beyond", "tag": "Altman said safe",
      "lede": "The Altman Z-Score put Bed Bath & Beyond in its safe zone every year until a year before it went bankrupt. Faultline's score climbed for six straight years."},
-    {"slug": "general-electric", "cik": 40545, "name": "General Electric", "tag": "A warning that didn't end in bankruptcy",
-     "lede": "GE was riskier than 79-93% of filers in four of its five 10-Ks from 2016 to 2020 and lost $22 billion in 2018, but it never went bankrupt. It also had an SEC accounting case the scores missed."},
+    {"slug": "general-electric", "cik": 40545, "name": "General Electric", "tag": "Big losses, no bankruptcy",
+     "lede": "GE lost $22 billion in 2018, but Faultline kept it out of the riskiest 20% in every 10-K, and it never went bankrupt. It also had an SEC accounting case the scores missed."},
     {"slug": "kraft-heinz", "cik": 1637459, "name": "Kraft Heinz", "tag": "Altman's false alarm",
-     "lede": "Kraft Heinz has been in the Altman Z-Score's distress zone in every 10-K since 2016 and never came close to bankruptcy. Faultline kept it in the middle."},
+     "lede": "Kraft Heinz has been in the Altman Z-Score's distress zone in every 10-K since 2016 and never came close to bankruptcy. From 2017 on, Faultline's 10-K scores kept it in the safer half."},
     {"slug": "svb", "cik": 719739, "name": "SVB Financial", "tag": "Where scores fail",
      "lede": "Silicon Valley Bank failed in March 2023. None of the classic company scores would have helped. Its bank's own filings showed the problem, and a bank-specific check would have seen it."},
 ]
@@ -83,35 +83,35 @@ classic score stayed calm.</p>
 <h2>What the scores said</h2>
 <ul><li><b>Faultline:</b> riskier than {f.pct("2016-02-26")} of filers in February 2016, {f.pct("2018-02-23")} in 2018 and {f.pct("2019-02-26")}
 in 2019, the year it reported a $22.4 billion loss for 2018.</li>
-<li><b>Then it fell:</b> {f.pct("2023-02-10")} in 2023 and {f.pct("2025-02-03")} in 2025, after GE sold businesses, paid down debt and
+<li><b>Later:</b> it peaked at {f.pct("2022-02-11")} in 2022, then fell to {f.pct("2023-02-10")} in 2023 and {f.pct("2025-02-03")} in 2025, after GE sold businesses, paid down debt and
 split into three companies.</li>
 <li><b>Accounting:</b> the SEC announced an accounting enforcement case against GE in December 2020.
 Faultline's restatement-risk score for GE was low the whole time (riskier than {f.rpct("2018-02-23")} of filers in 2018).</li></ul>
 <h2>How to read this</h2>
-<p>GE counts as a <b>false alarm</b> in Faultline's bankruptcy test: it was in the riskiest group and did not go bankrupt within two
-years. That is normal. Of all companies in Faultline's riskiest 10%, only about 1 in 9 went bankrupt within two years in the test. The score ranks how
-fragile a company looks, it doesn't predict that any one company will fail. GE's real trouble (huge losses, heavy debt) was
-exactly what the score measured; management fixed it.</p>
+<p>GE's losses were huge, but Faultline did not flag it, and it didn't go bankrupt. An earlier version of this page ranked GE much higher and
+called it a false alarm. The ranking fell in December 2026, when the model was retrained after wrong bankruptcy labels and market values were
+fixed. One company's rank can move a lot when the data behind the model changes, so read it as a rough guide. Even a high rank is not a
+forecast: of all companies in Faultline's riskiest 10%, only about 1 in 9 went bankrupt within two years in the test.</p>
 <h2>The lesson</h2>
-<p>High risk is not a prediction of failure. And financial ratios are poor at spotting misleading accounting: Faultline found too
+<p>A big loss is not the same as bankruptcy risk. And financial ratios are poor at spotting misleading accounting: Faultline found too
 little signal to publish a fraud score at all (see the <a href="../track-record.html">track record</a>).</p>"""
     if slug == "kraft-heinz":
         return f"""
 <h2>What the scores said</h2>
 <ul><li><b>Altman Z-Score:</b> distress zone (below 1.8) in every 10-K from 2017 to 2026, for example {f.z("2017-02-23")} in 2017,
 {f.z("2019-06-07")} in 2019 and {f.z("2024-02-15")} in 2024. Kraft Heinz never came near bankruptcy.</li>
-<li><b>Faultline:</b> after 2017 mostly in the middle of the pack: riskier than {f.pct("2018-02-16")} of filers in 2018,
+<li><b>Faultline:</b> from 2017 on, in the safer half with every 10-K: riskier than {f.pct("2018-02-16")} of filers in 2018,
 {f.pct("2021-02-17")} in 2021 and {f.pct("2025-02-13")} in 2025.</li>
 <li><b>Accounting:</b> in May 2019 Kraft Heinz told investors that earlier financial statements could no longer be relied on
-(an 8-K Item 4.02 restatement notice). Faultline's restatement score had it riskier than only {f.rpct("2018-02-16")} of filers
-in its February 2018 10-K: a miss.</li></ul>
+(an 8-K Item 4.02 restatement notice). Faultline's restatement score put it among the least risky 2% of filers
+with its February 2018 10-K: a miss.</li></ul>
 <h2>Why Altman flags it</h2>
 <p>The Z-Score was built in 1968 on manufacturers. Kraft Heinz was formed by a 2015 merger, so most of its $90-100 billion of assets is
 goodwill and brand value. That makes sales look tiny next to assets (about 25-30 cents of sales per dollar of assets), and the merger
 reset retained earnings to near zero. Both push the Z-Score down even though the company earns billions and pays its bills.</p>
 <h2>The lesson</h2>
 <p>A score that flags everyone big and acquisitive isn't useful. Testing against real outcomes is how you find out: in Faultline's
-test, the Altman Z-Score's riskiest 10% caught 13% of bankruptcies; Faultline's caught 55%.</p>"""
+test, the Altman Z-Score's riskiest 10% caught 14% of bankruptcies; Faultline's caught 55%.</p>"""
     if slug == "svb":
         return """
 <h2>What happened</h2>

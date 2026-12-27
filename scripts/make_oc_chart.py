@@ -63,7 +63,7 @@ def main():
         d.line([(xx, yc), (xx + 12, yc)], fill=POP, width=4)
     d.text((x0 + 10, yc - 40), "if the score were random: 10% in each bar", font=font("sans", 24), fill=POP)
     for k, line in enumerate([
-            "Data: SEC EDGAR (XBRL financials; bankruptcy = 8-K Item 1.03). Model: gradient-boosted trees, walk-forward (each year trained only on earlier outcomes).",
+            "Data: SEC EDGAR (XBRL financials; bankruptcies from 8-Ks and court records). Model: gradient-boosted trees, walk-forward (each year trained only on earlier outcomes).",
             f"{len(rows) - len(s)} more bankrupt companies had no score in the 13 months before (mostly banks/insurers, or no XBRL data).",
             "Chart: Python + Pillow. Faultline (free): faultlinehq.github.io"]):
         d.text((80, 895 + 32 * k), line, font=font("sans", 21), fill=INK2)

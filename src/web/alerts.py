@@ -64,7 +64,7 @@ def score_alerts(con) -> list[dict]:
 def event_alerts(con) -> list[dict]:
     ev = con.execute("""SELECT cik, filed AS date, event, accn FROM events
                         WHERE event IN ('bankruptcy', 'non_reliance', 'auditor_change', 'late_10k') AND filed >= DATE '2016-01-01'""").df()
-    words = {"bankruptcy": "Filed an 8-K under Item 1.03 (bankruptcy or receivership).",
+    words = {"bankruptcy": "Filed for bankruptcy or receivership.",
              "non_reliance": "Filed an 8-K under Item 4.02: previously issued financial statements should no longer be relied on.",
              "auditor_change": "Filed an 8-K under Item 4.01: change of auditor.",
              "late_10k": "Filed an NT 10-K: the annual report will be late."}

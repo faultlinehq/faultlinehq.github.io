@@ -7,6 +7,7 @@ A broken rule is not always a wrong number (companies do report odd things), but
 import duckdb
 
 from src.config import DB_PATH
+from src.pipeline.annual import BAD_FLOAT
 
 CHECKS = {
     "balance sheet balances (assets = liabilities + equity, within 5%)":
@@ -15,6 +16,8 @@ CHECKS = {
              AND abs(total_assets - total_liabilities - equity) > 0.05 * total_assets""",
     "total assets positive":
         "SELECT cik, period_end, total_assets FROM annual_first WHERE total_assets <= 0",
+    "public float is believable (not $0, not a unit error)":
+        f"SELECT cik, period_end, public_float, total_assets FROM annual_first WHERE {BAD_FLOAT}",
     "revenue not negative":
         "SELECT cik, period_end, revenue FROM annual_first WHERE revenue < 0",
     "10-K filed after its year ended, within 2 years":

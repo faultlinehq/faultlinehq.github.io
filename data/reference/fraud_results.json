@@ -4,75 +4,75 @@
     "company_years": 37316,
     "fraud_company_years": 266,
     "fraud_companies": 95,
-    "faultline_auc": 0.6280161943319839,
-    "faultline_top10": 0.24060150375939848,
+    "faultline_auc": 0.6226109808935293,
+    "faultline_top10": 0.23684210526315788,
     "beneish": {
       "rows": 13202,
       "fraud": 127,
       "auc": 0.5777949744809623,
       "top10": 0.15748031496062992,
-      "faultline_auc_same_rows": 0.5678149982686198,
-      "faultline_top10_same_rows": 0.2677165354330709
+      "faultline_auc_same_rows": 0.5609671639993375,
+      "faultline_top10_same_rows": 0.2440944881889764
     },
     "restatement_model": {
       "rows": 24559,
       "fraud": 186,
-      "auc": 0.5007054342258687,
-      "top10": 0.1989247311827957,
-      "faultline_auc_same_rows": 0.6554472183877013,
-      "faultline_top10_same_rows": 0.2956989247311828
+      "auc": 0.5041779000118676,
+      "top10": 0.1881720430107527,
+      "faultline_auc_same_rows": 0.6605403299702782,
+      "faultline_top10_same_rows": 0.26881720430107525
     }
   },
   "known_cases_when_training": {
-    "2013": 11,
-    "2014": 18,
-    "2015": 32,
-    "2016": 64,
-    "2017": 88,
-    "2018": 143,
-    "2019": 182
+    "2013": 12,
+    "2014": 19,
+    "2015": 33,
+    "2016": 65,
+    "2017": 89,
+    "2018": 144,
+    "2019": 183
   },
   "hindsight_cv": {
     "company_years": 37316,
     "fraud_company_years": 266,
     "fraud_companies": 95,
-    "faultline_auc": 0.6893604456485342,
-    "faultline_top10": 0.3007518796992481,
+    "faultline_auc": 0.6881432325753656,
+    "faultline_top10": 0.29699248120300753,
     "beneish": {
       "rows": 13202,
       "fraud": 127,
       "auc": 0.5777949744809623,
       "top10": 0.15748031496062992,
-      "faultline_auc_same_rows": 0.6872946808991133,
-      "faultline_top10_same_rows": 0.2677165354330709
+      "faultline_auc_same_rows": 0.6864961382695232,
+      "faultline_top10_same_rows": 0.25984251968503935
     },
     "restatement_model": {
       "rows": 24559,
       "fraud": 186,
-      "auc": 0.5007054342258687,
-      "top10": 0.1989247311827957,
-      "faultline_auc_same_rows": 0.694610288398629,
-      "faultline_top10_same_rows": 0.3225806451612903
+      "auc": 0.5041779000118676,
+      "top10": 0.1881720430107527,
+      "faultline_auc_same_rows": 0.6943967610907364,
+      "faultline_top10_same_rows": 0.3172043010752688
     }
   },
   "variants": {
     "logistic regression (ranked inputs)": {
-      "real_time_auc": 0.6333042119468713,
-      "hindsight_auc": 0.6892656743072256,
-      "real_time_top10": 0.24060150375939848,
-      "hindsight_top10": 0.2894736842105263
+      "real_time_auc": 0.6250379998579445,
+      "hindsight_auc": 0.6864305500593589,
+      "real_time_top10": 0.22932330827067668,
+      "hindsight_top10": 0.29699248120300753
     },
     "gradient-boosted trees": {
-      "real_time_auc": 0.600920114050308,
-      "hindsight_auc": 0.6752554970422007,
-      "real_time_top10": 0.18796992481203006,
-      "hindsight_top10": 0.2894736842105263
+      "real_time_auc": 0.6029603360628291,
+      "hindsight_auc": 0.6537189634004038,
+      "real_time_top10": 0.20300751879699247,
+      "hindsight_top10": 0.2593984962406015
     },
     "shallow trees": {
-      "real_time_auc": 0.6208061652105973,
-      "hindsight_auc": 0.6805634024332085,
-      "real_time_top10": 0.2518796992481203,
-      "hindsight_top10": 0.3007518796992481
+      "real_time_auc": 0.612068988260124,
+      "hindsight_auc": 0.6794147311598835,
+      "real_time_top10": 0.22932330827067668,
+      "hindsight_top10": 0.31203007518796994
     }
   }
 }

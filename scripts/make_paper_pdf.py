@@ -51,8 +51,8 @@ def figure_svg() -> str:
     s.append(f'<polyline points="{pts(ax, ay)}" fill="none" stroke="#9A6212" stroke-width="2"/>')
     s.append(f'<polyline points="{pts(fx, fy)}" fill="none" stroke="#1B3A5C" stroke-width="2.4"/>')
     f10, a10 = fy[10], ay[10]
-    s.append(f'<text x="{X(.13)}" y="{Y(f10)+4}" style="fill:#1B3A5C;font-weight:600">Faultline: {f10*100:.0f}% at 10%</text>')
-    s.append(f'<text x="{X(.13)}" y="{Y(a10)+4}" style="fill:#9A6212;font-weight:600">Altman Z: {a10*100:.0f}% at 10%</text>')
+    s.append(f'<text stroke="#fff" stroke-width="4" paint-order="stroke" x="{X(.13)}" y="{Y(f10)+4}" style="fill:#1B3A5C;font-weight:600">Faultline: {f10*100:.0f}% at 10%</text>')
+    s.append(f'<text stroke="#fff" stroke-width="4" paint-order="stroke" x="{X(.13)}" y="{Y(a10)+4}" style="fill:#9A6212;font-weight:600">Altman Z: {a10*100:.0f}% at 10%</text>')
     s.append(f'<text x="{X(.62)}" y="{Y(.5)}" style="fill:#525A63">random ranking</text>')
     s.append(f'<text x="{(L + W - R) / 2}" y="{H-4}" text-anchor="middle">Share of companies flagged (riskiest first)</text>')
     s.append(f'<text transform="rotate(-90)" x="{-(T + H - B) / 2}" y="13" text-anchor="middle">Share of bankruptcies caught</text>')

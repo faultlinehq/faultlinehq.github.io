@@ -59,7 +59,7 @@ def main():
             wf["calibrated"] = calibrate(wf)
             part = wf[["cik", "period_end", "available_date", "calibrated", "composite"]]
             part = part.rename(columns={"calibrated": col, "composite": col + "_raw"})
-            out = part if out is None else out.merge(part.drop(columns=["available_date"]), on=["cik", "period_end"], how="outer")
+            out = part if out is None else out.merge(part, on=["cik", "period_end", "available_date"], how="outer")
             print(f"  {event}: scored {len(part):,} company-years")
         for col in ["bankruptcy_risk", "restatement_risk"]:
             # rank by the raw score (calibration groups scores into steps, raw keeps the fine order), only against

@@ -25,6 +25,13 @@ from src.pipeline.tag_map import CONCEPTS, DERIVED
 ANNUAL_DAYS = (350, 380)   # a fiscal year is ~365 days; 52/53-week years are 364 or 371
 RESTATE_TOLERANCE = 0.005  # differences under 0.5% are treated as rounding, not revisions
 
+# Public float (cover-page market value) that can't be real: treated as missing, so Altman's Z isn't computed from it.
+# - $0: no market value was reported (often a wholly owned subsidiary), not a company worth nothing
+# - unit errors (dollars typed as thousands or millions): over $1B and 200x assets, or over $100B and 50x assets.
+#   Real giants stay far below that (Palantir, among the highest, is about 34x), so no fixed dollar cap is needed.
+BAD_FLOAT = """public_float <= 0 OR (total_assets > 0 AND (
+    (public_float > 1e9 AND public_float > 200 * total_assets) OR (public_float > 1e11 AND public_float > 50 * total_assets)))"""
+
 
 def _load_concept_tags(con: duckdb.DuckDBPyConnection) -> None:
     rows = [(concept, tag, priority, spec["kind"], spec.get("pick", "priority"))
@@ -135,6 +142,10 @@ def build_annual(con: duckdb.DuckDBPyConnection) -> None:
     """)
     for target, formula in DERIVED.items():   # fill gaps with arithmetic, e.g. gross_profit = revenue - cogs
         con.execute(f"UPDATE annual_first SET {target} = {formula} WHERE {target} IS NULL")
+
+    n_bad = con.execute(f"SELECT COUNT(*) FROM annual_first WHERE {BAD_FLOAT}").fetchone()[0]
+    con.execute(f"UPDATE annual_first SET public_float = NULL WHERE {BAD_FLOAT}")
+    print(f"public float: {n_bad:,} zero or impossible values treated as missing")
 
     n_long = con.execute("SELECT COUNT(*) FROM annual").fetchone()[0]
     n_wide = con.execute("SELECT COUNT(*) FROM annual_first").fetchone()[0]

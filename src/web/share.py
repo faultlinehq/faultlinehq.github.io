@@ -49,6 +49,6 @@ def receipts_card(out: Path, flagged: int, scored: int, median_days: int | None,
     sub = f"By chance, about {chance} would be.  First flagged a median of {median_days} days before filing." if median_days else \
           f"By chance, about {chance} would be."
     d.text((72, y0), sub, font=font("sans", 28), fill=INK2)
-    d.text((72, 570), f"US bankruptcy filings (8-K Item 1.03), 12 months to {as_of}. Free, from SEC filings. Research, not investment advice.",
+    d.text((72, 570), f"US bankruptcy filings, 12 months to {as_of}. Free, from SEC filings. Research, not investment advice.",
            font=font("sans", 20), fill=INK2)
     img.save(out, optimize=True)

@@ -10,21 +10,21 @@ Faultline reads every annual report (10-K) filed with the SEC since 2009, includ
 
 ## Main results
 
-Tested out of sample on filings from 2016 to 2023 (25,215 company-years, 526 bankruptcies). For each test year, the model was trained only on companies whose outcome was already known before that year began.
+Tested out of sample on filings from 2016 to 2023 (23,842 company-years, 481 followed by a bankruptcy). For each test year, the model was trained only on companies whose outcome was already known before that year began.
 
 | | Altman Z (1968) | Ohlson O (1980) | Zmijewski (1984) | Faultline |
 |---|---|---|---|---|
-| Ranking accuracy (AUC; 0.5 = coin flip) | 0.71 | 0.72 | 0.74 | 0.86 |
-| Bankruptcies caught by flagging the riskiest 10% of companies | 13% | 11% | 13% | 55% |
-| Share of companies flagged to catch 86% of bankruptcies | 50% | | | 34% |
+| Ranking accuracy (AUC; 0.5 = coin flip) | 0.72 | 0.73 | 0.75 | 0.86 |
+| Bankruptcies caught by flagging the riskiest 10% of companies | 14% | 12% | 14% | 55% |
+| Share of companies flagged to catch 87% of bankruptcies | 49% | | | 34% |
 
-Quarterly updates (10-Qs, 2016-2023, 99,642 filing dates): scoring each 10-Q with trailing-twelve-month numbers raised the AUC from 0.82 (score from the last 10-K) to 0.83, caught 50% of bankruptcies in the riskiest 10% instead of 46%, and warned 313 of 457 later-bankrupt companies instead of 276.
+Quarterly updates (10-Qs, 2016-2023, 100,008 filing dates): scoring each 10-Q with trailing-twelve-month numbers raised the AUC from 0.82 (score from the last 10-K) to 0.84, caught 53% of bankruptcies in the riskiest 10% instead of 47%, and warned 316 of 432 later-bankrupt companies instead of 262.
 
-Accounting fraud (SEC enforcement releases, fiscal 2013-2019, 266 misstated company-years): much harder. Trained only on cases the SEC had already announced, the model reached an AUC of 0.63 against 0.58 for the Beneish M-Score (0.69 with hindsight). Company pages list SEC cases as facts; there is no fraud score.
+Accounting fraud (SEC enforcement releases, fiscal 2013-2019, 266 misstated company-years): much harder. Trained only on cases the SEC had already announced, the model reached an AUC of 0.62 (0.69 with hindsight). On the company-years that also have a Beneish M-Score it ranked no better than Beneish (0.56 vs 0.58). Company pages list SEC cases as facts; there is no fraud score.
 
-Stock outcomes (free approximation from 10-K cover-page market values, companies worth $10M+, 2016-2022): Faultline's riskiest 10% had a median change of -11.1% the following year against +2.5% for its safest half, and 32% of them lost half their value or more against 11%.
+Stock outcomes (free approximation from 10-K cover-page market values, companies worth $10M+, 2016-2022): Faultline's riskiest 10% had a median change of -10.7% the following year against +1.8% for its safest half, and 32% of them lost half their value or more against 11%.
 
-Counting companies that stopped filing without being bought as failures too (a "distress exit"), Faultline's AUC is 0.84 against 0.75 for Altman.
+Counting companies that stopped filing without being bought as failures too (a "distress exit"), Faultline's AUC is 0.84 against 0.76 for Altman.
 
 Warning phrases in the 10-K text (going-concern doubt, material weaknesses, restatements; found with SEC full-text search) added little to either model once the financial data was in.
 
@@ -36,7 +36,7 @@ For restatements (8-K Item 4.02 notices), Faultline's AUC is 0.74 against 0.52 f
 2. **Facts.** Each company's XBRL facts come from SEC's companyfacts API (polite: under 8 requests per second, User-Agent from a private `.env`). About 39 million annual-report values go into DuckDB.
 3. **Point in time.** Every value keeps the date it was first filed. Tests use only the original 10-K's numbers, never later corrections. Corrections are kept separately and shown as revisions.
 4. **Cleaning.** A tag map turns 21 accounting items into consistent inputs. When one filing reports conflicting revenue figures, the one where revenue minus cost of goods equals gross profit wins. Five companies were checked by hand against their 10-Ks.
-5. **Events.** Bankruptcy filings, restatement notices, auditor changes, late filings and amendments come from the same SEC data. Filer item tags can be wrong, so every bankruptcy 8-K's text is read to confirm it is about a bankruptcy.
+5. **Events.** Bankruptcy filings, restatement notices, auditor changes, late filings and amendments come from the same SEC data. Filer item tags can be wrong, so every bankruptcy 8-K's text is checked to confirm it is about the company's own bankruptcy, and 24 companies whose bankruptcy was announced another way (such as Toys R Us) are added from amended filings and a reviewed list.
 6. **Text.** SEC full-text search flags 10-Ks containing five warning phrases, with no document downloads.
 7. **Models.** Gradient-boosted trees (scikit-learn) on 46 point-in-time features, tested walk-forward by year. Percentiles ("riskier than X% of filers") compare each filing only with filings from the 365 days before it.
 8. **Site.** A Python script writes a static site (one page per company) that GitHub Pages serves. A GitHub Actions job rebuilds everything every Sunday.

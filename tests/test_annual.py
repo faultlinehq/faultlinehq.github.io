@@ -95,3 +95,18 @@ def test_derived_gross_profit(con):
     build_annual(con)
     gp = con.execute("SELECT gross_profit FROM annual_first").fetchone()[0]
     assert gp == 30.0
+
+
+@pytest.mark.parametrize("assets, float_value, kept", [
+    (500e6, 800e6, True),        # normal
+    (9e9, 299e9, True),          # Palantir-style: very highly valued, still real
+    (500e6, 0.0, False),         # $0 means not reported, not worthless
+    (7.4e9, 1e18, False),        # QEP-style unit error
+    (0.8e9, 161e9, False),       # Crawford-style: a thousand times too big
+])
+def test_impossible_public_float_is_missing(con, assets, float_value, kept):
+    add(con, "Revenues", 100.0, "2023-02-15", "A1")
+    add(con, "Assets", assets, "2023-02-15", "A1", start=None)
+    add(con, "EntityPublicFloat", float_value, "2023-02-15", "A1", start=None, end="2022-06-30", taxonomy="dei")
+    build_annual(con)
+    assert con.execute("SELECT public_float FROM annual_first").fetchone()[0] == (float_value if kept else None)

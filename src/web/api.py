@@ -77,7 +77,7 @@ def company_json(r, q, hist, qhist, evs, why, cases) -> dict:
                           for h in hist.itertuples()]
     out["history_10q"] = [{"filed": _date(x.available_date), "period_end": _date(x.period_end), "accession": x.accn,
                            "bankruptcy_risk": _num(x.q_risk), "bankruptcy_percentile": _num(x.q_pctile, 3)} for x in qhist.itertuples()]
-    out["events"] = [{"event": ev.event, "filed": _date(ev.filed), "accession": ev.accn} for ev in evs.itertuples()]
+    out["events"] = [{"event": ev.event, "filed": _date(ev.filed), "accession": ev.accn if isinstance(ev.accn, str) else None} for ev in evs.itertuples()]
     out["why_latest"] = [{"area": w.label, "effect_log_odds": _num(w.effect, 3), "detail": w.detail}
                          for w in why.sort_values("effect", key=abs, ascending=False).itertuples()] if why is not None else []
     out["sec_accounting_cases"] = [{"date": c.date, "release": c.url, "misstated_years": json.loads(c.years)}

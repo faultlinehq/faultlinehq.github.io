@@ -10,9 +10,11 @@ mentions Item 1.03, chapter 11/7, a bankruptcy court or receivership.
 Whose bankruptcy is it? Some parents file Item 1.03 when only a subsidiary went bankrupt: Kartoon Studios' 8-K of
 Dec 11, 2026 says "Kartoon Studios, Inc. is not a party to these proceedings". Those don't count either:
 - PARENT_SAYS_NO catches filings that state it outright;
-- data/reference/bk_subsidiary.json lists the rest, found on 2026-12-27 by searching the text of every filing since 2009 and reading the suspects;
+- data/reference/bk_subsidiary.json lists the rest, found on 2026-12-27 by searching the text of every filing since 2009 and reading the suspects.
+  It also lists filings tagged Item 1.03 by mistake, and old bankruptcies (begun before 2009) that only ended later. A key "accession/CIK"
+  drops the filing for that company only, when another company on the same 8-K really did file;
 - a new filing that looks subsidiary-only but doesn't say so is still counted, and prints a GitHub warning to review.
-Failed banks count as their holding company's bankruptcy (the bank is the business). Filings that fail are deleted from the events
+Failed banks and seized insurers count as their holding company's bankruptcy (the bank or insurer is the business). Filings that fail are deleted from the events
 table, so model labels, backtests, alerts and the site never count them.
 
 Results are kept in data/reference/bk_check.json, committed to the repo (each filing is read once, ever). Table bk_verified(accn, verified).
@@ -81,10 +83,11 @@ def main(all_years: bool = False):
     head = {"User-Agent": sec_user_agent()}
     since = "" if all_years else "AND filed >= (SELECT MAX(filed) FROM events) - INTERVAL 730 DAY"
     with duckdb.connect(str(DB_PATH), read_only=True) as con:     # open only briefly: other steps can read meanwhile
-        ev = con.execute(f"""SELECT DISTINCT cik, accn, filed FROM events WHERE event = 'bankruptcy' {since} ORDER BY filed, accn""").fetchall()
+        ev = con.execute(f"""SELECT DISTINCT cik, accn, filed FROM events WHERE event = 'bankruptcy' AND accn IS NOT NULL {since} ORDER BY filed, accn""").fetchall()
     ev = [(c, a) for c, a, _ in ev]
     subsidiary = json.loads(SUBSIDIARY.read_text()) if SUBSIDIARY.exists() else {}
-    cache.update({a: False for a in subsidiary})      # reviewed by hand: beats the automatic check
+    one_company = [(a.split("/")[0], int(a.split("/")[1])) for a in subsidiary if "/" in a]
+    cache.update({a: False for a in subsidiary if "/" not in a})      # reviewed by hand: beats the automatic check
     for i, (cik, accn) in enumerate(ev, 1):
         if i % 200 == 0:
             print(f"  {i:,}/{len(ev):,}", flush=True)
@@ -99,6 +102,8 @@ def main(all_years: bool = False):
         n = con.execute("""SELECT COUNT(*) FROM events WHERE event = 'bankruptcy'
                            AND accn IN (SELECT accn FROM bk_verified WHERE NOT verified)""").fetchone()[0]
         con.execute("DELETE FROM events WHERE event = 'bankruptcy' AND accn IN (SELECT accn FROM bk_verified WHERE NOT verified)")
+        for accn, cik in one_company:
+            con.execute("DELETE FROM events WHERE event = 'bankruptcy' AND accn = ? AND cik = ?", [accn, cik])
         print(f"  removed {n} mis-tagged bankruptcy events")
     bad = [a for a, v in cache.items() if v is False]
     print(f"bk_verified: {len(ev)} bankruptcy 8-Ks checked, {len(bad)} not about bankruptcy: {bad}")
