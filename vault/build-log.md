@@ -219,3 +219,4 @@ One entry per session, newest at the bottom. Each entry must be enough to resume
 - **Effect (same November data, corrected labels):** bankrupt companies 1,134 -> 1,117; test bankruptcies 539 -> 526; AUC 0.849 -> 0.856; riskiest 10% 52% -> 55%; since 2017 325 of 467 (70%); 10-Qs warn 313 vs 276 of 457; stocks -11.1% vs +2.5%. Paper, PDF, README, launch kit and chart updated. Fraud and bank results left at the November snapshot (not affected by these labels).
 - **Limits:** a text search can miss cases; a few filings couldn't be downloaded and stay counted.
 - **Next:** Show HN mid-January; new GitHub token before 2027-01-17.
+- **Live check (data as of 2026-12-23):** Kartoon and Cambium gone, Receipts 28 of 40, AUC 0.85, riskiest 10% 54%, PDF matches the repo. Found and fixed a missing library (`pypdfium2`) that made the weekly run skip the SEC fraud-case refresh.

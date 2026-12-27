@@ -5,8 +5,8 @@ Current numbers (some older lines below have earlier versions):
 - 15,686 companies, 10,349 dead or gone. 1,117 bankrupt companies after the label checks.
 - Bankruptcy model: AUC 0.86 vs Altman 0.71. Riskiest 10% catches 55% (Altman 13%).
 - Since 2017, 70% of bankruptcies (325 of 467) were in our riskiest 10% at the last score.
-- Receipts (last 12 months): 29 of 41 on the live site.
-- The live site retrains weekly, so its numbers can differ from the paper by a point or two.
+- Receipts (last 12 months): 28 of 40 on the live site.
+- The live site retrains weekly, so its numbers can differ from the paper by a point or two (live now: AUC 0.85, top 10% catches 54%).
 - 10-Qs: warn more companies (313 vs 276 of 457).
 - Fraud: 0.63. Restatements: 0.74. Banks: 0.92 on 563 failures.
 - Paper: 9 research questions. 49 tests pass.

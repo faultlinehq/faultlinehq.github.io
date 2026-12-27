@@ -6,6 +6,7 @@ requests==2.34.2        # HTTP calls to the SEC EDGAR API
 python-dotenv==1.2.4    # loads SEC_USER_AGENT from .env
 pandas==3.1.1           # tables / data cleaning
 duckdb==2.0.1           # local analytical database
+pypdfium2==5.15.2       # reads SEC enforcement releases (PDFs) for the fraud cases
 
 # Web app
 streamlit==1.67.0

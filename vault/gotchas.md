@@ -85,3 +85,8 @@ Traps that cost time once. Format: **symptom** → cause → fix.
 - **Symptom:** Kartoon Studios shown as bankrupt; only its Canadian subsidiary had filed.
 - **Cause:** the check asked "is this about a bankruptcy?", never "whose?".
 - **Fix:** reviewed list + "parent is not a party" rule + a warning for unclear filings in `verify_bk.py`. Setting `false` by hand in `bk_check.json` does NOT stick (false entries are re-checked); add the filing to `bk_subsidiary.json`.
+
+## Weekly run quietly skipped the SEC fraud-case update (2026-12-27)
+- **Symptom:** green run, but a warning: "No module named 'pypdfium2'". The site kept showing the last good fraud data.
+- **Cause:** the library was installed on this Mac but not listed in `requirements.txt`; optional steps only warn.
+- **Fix:** added to `requirements.txt`. Check a run's warnings, not only its green tick.

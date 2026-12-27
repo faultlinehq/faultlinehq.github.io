@@ -1,6 +1,6 @@
 # Faultline launch kit (online-first)
 
-Drafts for Mahir to edit and post in his own words. Claude never posts. Numbers are from the data as of 2026-12-18 (full-history rows: 2026-11-25) and move a
+Drafts for Mahir to edit and post in his own words. Claude never posts. Numbers are from the data as of 2026-12-23 (full-history rows: 2026-11-25) and move a
 little every week (and moved after the Nov 28 label fix); check the Receipts page and re-run `scripts/make_oc_chart.py` before posting.
 
 **Order:** 1 teacher message → 2 r/SecurityAnalysis → 3 r/dataisbeautiful → 4 Show HN. One per week.
@@ -9,10 +9,10 @@ After each post, reply to comments for the first 2 hours, then paste the useful 
 **Numbers you can quote (and where they come from):**
 | Claim | Number | Source |
 |---|---|---|
-| Recent receipts | 29 of 41 companies that filed for bankruptcy in the last 12 months were already in the riskiest 10% | Receipts page |
+| Recent receipts | 28 of 40 companies that filed for bankruptcy in the last 12 months were already in the riskiest 10% | Receipts page |
 | Full history | 325 of 467 (70%) bankruptcies since 2017 were in the riskiest 10% at their last score; 3% were in the safer half | `oc-bankruptcy-deciles.png` |
 | Warning time | median 331 days from first entering the riskiest 10% to the filing (looks back at most 13 months) | same |
-| Vs. textbook | AUC 0.86 vs Altman Z 0.71, Ohlson 0.72, Zmijewski 0.74 (bankruptcy within 2 years of each 10-K, 2016-2023 test years) | Track record page |
+| Vs. textbook | AUC 0.86 in the paper, 0.85 on the live site (it retrains weekly) vs Altman Z 0.71, Ohlson 0.72, Zmijewski 0.74 (bankruptcy within 2 years of each 10-K, 2016-2023 test years) | Track record page |
 | Honest failure | fraud prediction only AUC 0.63, so the site shows SEC cases as facts, no fraud score | Track record page |
 
 Two different "riskiest 10%" numbers exist, so don't mix them up: **55%** = of all bankruptcies within 2 years of a 10-K, how many
@@ -27,7 +27,7 @@ that 10-K's score put in the riskiest 10% (the formal test). **70%** = the *last
 > Hi [name],
 >
 > I've been building a website called Faultline that scores every US public company for bankruptcy risk using SEC filings,
-> then checks how often the warnings came true. For example, 29 of the 41 scored companies that went bankrupt in the last year were already
+> then checks how often the warnings came true. For example, 28 of the 40 scored companies that went bankrupt in the last year were already
 > in its riskiest 10% beforehand.
 >
 > I built it with AI-assisted development, and I want honest feedback from someone who knows finance. Would you be willing to spend
@@ -115,15 +115,15 @@ It usually gets a kinder reception, but it's your call.
 > material weaknesses) and 8-K events. Each company page explains its score by swapping groups of inputs for typical values and
 > measuring the change.
 >
-> Track record (2016-2023 test years): AUC 0.86 vs 0.71 for the Altman Z-Score. The Receipts page lists every bankruptcy in the
-> last 12 months and what the model said before; 29 of 41 were already in the riskiest 10%. What didn't work is on the site too:
+> Track record (2016-2023 test years): AUC 0.85 vs 0.71 for the Altman Z-Score. The Receipts page lists every bankruptcy in the
+> last 12 months and what the model said before; 28 of 40 were already in the riskiest 10%. What didn't work is on the site too:
 > fraud prediction (AUC 0.63) wasn't good enough to publish. A separate restatement model ranks companies that later admit
 > accounting errors (8-K Item 4.02) at AUC 0.74, vs 0.52 for the Beneish M-Score.
 >
 > I built this with AI-assisted development as a student project and would love criticism, especially on the methodology.
 > There's also an RSS feed for every company and a weekly digest.
 
-**Timing:** a weekday, around 8-10am US Eastern. Numbers re-checked against the live site on 2026-12-27 (data as of 2026-12-18).
+**Timing:** a weekday, around 8-10am US Eastern. Numbers re-checked against the live site on 2026-12-27 (data as of 2026-12-23).
 
 ---
 
