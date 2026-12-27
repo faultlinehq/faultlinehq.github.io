@@ -1,24 +1,25 @@
 # Faultline: everything so far (simple version)
 
-## Where things stand (end of session, Nov 28, 2026)
+## Where things stand (Dec 27, 2026)
 Current numbers (some older lines below have earlier versions):
-- 15,686 companies, 10,349 dead or gone. 1,134 bankrupt companies after the label check.
-- Bankruptcy model: AUC 0.85 vs Altman 0.71. Riskiest 10% catches 52% (Altman 13%).
-- Since 2017, 69% of bankruptcies (327 of 475) were in our riskiest 10% at the last score.
-- Receipts (last 12 months): 29 of 39.
-- 10-Qs: warn more companies (317 vs 276 of 464).
+- 15,686 companies, 10,349 dead or gone. 1,117 bankrupt companies after the label checks.
+- Bankruptcy model: AUC 0.86 vs Altman 0.71. Riskiest 10% catches 55% (Altman 13%).
+- Since 2017, 70% of bankruptcies (325 of 467) were in our riskiest 10% at the last score.
+- Receipts (last 12 months): 29 of 41 on the live site.
+- The live site retrains weekly, so its numbers can differ from the paper by a point or two.
+- 10-Qs: warn more companies (313 vs 276 of 457).
 - Fraud: 0.63. Restatements: 0.74. Banks: 0.92 on 563 failures.
-- Paper: 9 research questions. 45 tests pass.
-- Site: 7,698 company pages, 859 bank pages, 121 industry pages, 5 case studies, free API, alerts, weekly email draft.
+- Paper: 9 research questions. 49 tests pass.
+- Site: 7,703 company pages, 859 bank pages, 121 industry pages, 5 case studies, free API, alerts, weekly email draft.
 
 Waiting on you:
 - (Done: API data is CC BY 4.0.)
 - Check Search Console in a few days ("Couldn't fetch" should turn to "Success").
-- Feedback from your mentor. Then the Reddit post (draft in docs/marketing/launch-kit.md).
+- Leave a few real Hacker News comments. Retry Show HN mid-January.
+- Make a new GitHub token by Jan 17, 2027 (steps in vault/gotchas.md).
 - Send the weekly digest draft in Buttondown each Sunday.
 
 Next session ideas:
-- Launch week 2: Reddit post.
 - Read 10-K meaning, not word counts (only if free and worth it).
 - Paper review by a teacher or professor.
 
@@ -299,3 +300,15 @@ Next session ideas:
 - Added the site to Google Search Console.
 - Rebuilt the paper PDF with the new link.
 - Drafted a Show HN post and a teacher review email.
+
+## Holiday check-up (Dec 18 - Dec 27)
+- This Mac can push to GitHub again.
+- Visitor numbers are public. Link is on the About page.
+- Hacker News blocked our post. New accounts can't post Show HN yet.
+- All weekly updates since Dec 6 worked.
+- Checked the 7 newest bankruptcies. One was wrong: Kartoon Studios. Only its Canadian subsidiary filed.
+- Searched every old bankruptcy filing for the same mistake. Fixed 39 filings from 23 companies.
+- The weekly check now catches this when the filing says so, and warns us when it's unclear.
+- Retrained. Accuracy went up a little: AUC 0.85 to 0.86, top 10% catch 52% to 55%.
+- Updated the paper, PDF, README, chart and website.
+- Explained on the site why numbers move a little each week.

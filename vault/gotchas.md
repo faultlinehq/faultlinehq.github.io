@@ -80,3 +80,8 @@ Traps that cost time once. Format: **symptom** → cause → fix.
 - **Symptom:** `git push` → 403 "Permission denied to mahirzmansuri-hash".
 - **Cause:** the saved Mac login was a token limited to the old personal repo.
 - **Fix:** `git config credential.useHttpPath true` (separate saved login per repo) + a classic token with only `public_repo`, expires 2027-01-17. When it expires, make a new one and push once to save it.
+
+## A parent's 8-K Item 1.03 can be about a subsidiary only (2026-12-27)
+- **Symptom:** Kartoon Studios shown as bankrupt; only its Canadian subsidiary had filed.
+- **Cause:** the check asked "is this about a bankruptcy?", never "whose?".
+- **Fix:** reviewed list + "parent is not a party" rule + a warning for unclear filings in `verify_bk.py`. Setting `false` by hand in `bk_check.json` does NOT stick (false entries are re-checked); add the filing to `bk_subsidiary.json`.

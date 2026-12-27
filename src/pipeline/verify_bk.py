@@ -10,7 +10,7 @@ mentions Item 1.03, chapter 11/7, a bankruptcy court or receivership.
 Whose bankruptcy is it? Some parents file Item 1.03 when only a subsidiary went bankrupt: Kartoon Studios' 8-K of
 Dec 11, 2026 says "Kartoon Studios, Inc. is not a party to these proceedings". Those don't count either:
 - PARENT_SAYS_NO catches filings that state it outright;
-- data/reference/bk_subsidiary.json lists the rest, found by reading every filing since 2009 on 2026-12-27;
+- data/reference/bk_subsidiary.json lists the rest, found on 2026-12-27 by searching the text of every filing since 2009 and reading the suspects;
 - a new filing that looks subsidiary-only but doesn't say so is still counted, and prints a GitHub warning to review.
 Failed banks count as their holding company's bankruptcy (the bank is the business). Filings that fail are deleted from the events
 table, so model labels, backtests, alerts and the site never count them.

@@ -94,3 +94,8 @@ One entry per decision: what we chose, why, and what we gave up. Newest at the b
 - **What:** free GitHub org `faultlinehq`; repo renamed `faultlinehq.github.io` so the site sits at the root address.
 - **Why:** "mahirzmansuri-hash.github.io/earnings-scanner" looked like a class project. A custom domain costs ~$10-15/yr, over the $0 budget; the org is free.
 - **Trade-off:** one extra redirect repo to keep alive; Search Console needs the new address added as a property.
+
+## 2026-12-27: Only the listed company's own bankruptcy counts
+- **What:** subsidiary-only filings are dropped. A failed bank still counts for its holding company, because the bank is the business.
+- **Why:** the score is about the listed company, and calling a company bankrupt when it isn't is a serious error on a public site.
+- **Trade-off:** a parent badly hurt by a subsidiary's failure (Cambium, Wejo) isn't counted unless it files itself.

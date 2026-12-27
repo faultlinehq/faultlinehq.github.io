@@ -685,7 +685,7 @@ def write_rank_chart_page():
 <h1>Where the model ranked companies before they went bankrupt</h1>
 <p class="lede">For every US public company that filed for bankruptcy since 2017 and had a Faultline score in the 13 months before,
 this chart shows where its last score ranked among all filings of the year before it.</p>
-<p><img src="bankruptcy-ranks.png" alt="Bar chart: share of bankrupt companies by the tenth their last score fell in. About 69% were in the riskiest tenth, against 10% expected by chance." style="width:100%;height:auto;border:1px solid var(--rule)"></p>
+<p><img src="bankruptcy-ranks.png" alt="Bar chart: share of bankrupt companies by the tenth their last score fell in. About 70% were in the riskiest tenth, against 10% expected by chance." style="width:100%;height:auto;border:1px solid var(--rule)"></p>
 <h2>How to read it</h2>
 <p>Each bar is a tenth of all filers, from safest to riskiest. If the score were random, every bar would hold about 10% of the
 bankruptcies. Instead most sit in the riskiest tenth, and very few in the safer half.</p>
@@ -773,7 +773,7 @@ bankruptcy-risk score before the filing. Misses included. Data as of {pd.Timesta
 <tbody>{"".join(trs)}</tbody></table></div>
 <p class="note">How to read this: each score came from a model trained only on outcomes known before that year (walk-forward),
 using filings public at the time. The site itself launched in November 2026, so older scores are what the method would have
-shown then, not screenshots. Bankruptcy filings come from SEC's 8-K item tags; we read each one and left out
+shown then, not screenshots. Bankruptcy filings come from SEC's 8-K item tags; we check the text of each one and left out
 {len(not_bankruptcy)} tagged filings since 2009 that were not about a bankruptcy, or where only a subsidiary filed and not the listed company. Companies with no score are mostly banks and insurers (not scored) or filers without XBRL financials.
 "Riskiest 10%" compares each score with all scores filed in the 365 days up to it, never later ones. Research, not investment advice.
 See the <a href="track-record.html">full track record</a> for every year since 2016.</p></section>"""

@@ -10,13 +10,13 @@ After each post, reply to comments for the first 2 hours, then paste the useful 
 | Claim | Number | Source |
 |---|---|---|
 | Recent receipts | 29 of 41 companies that filed for bankruptcy in the last 12 months were already in the riskiest 10% | Receipts page |
-| Full history | 327 of 475 (69%) bankruptcies since 2017 were in the riskiest 10% at their last score; 4% were in the safer half | `oc-bankruptcy-deciles.png` |
-| Warning time | median 327 days from first entering the riskiest 10% to the filing (looks back at most 13 months) | same |
-| Vs. textbook | AUC 0.85 vs Altman Z 0.71, Ohlson 0.72, Zmijewski 0.74 (bankruptcy within 2 years of each 10-K, 2016-2023 test years) | Track record page |
+| Full history | 325 of 467 (70%) bankruptcies since 2017 were in the riskiest 10% at their last score; 3% were in the safer half | `oc-bankruptcy-deciles.png` |
+| Warning time | median 331 days from first entering the riskiest 10% to the filing (looks back at most 13 months) | same |
+| Vs. textbook | AUC 0.86 vs Altman Z 0.71, Ohlson 0.72, Zmijewski 0.74 (bankruptcy within 2 years of each 10-K, 2016-2023 test years) | Track record page |
 | Honest failure | fraud prediction only AUC 0.63, so the site shows SEC cases as facts, no fraud score | Track record page |
 
-Two different "riskiest 10%" numbers exist, so don't mix them up: **52%** = of all bankruptcies within 2 years of a 10-K, how many
-that 10-K's score put in the riskiest 10% (the formal test). **69%** = the *last* score before each bankruptcy (closer to the event, so higher).
+Two different "riskiest 10%" numbers exist, so don't mix them up: **55%** = of all bankruptcies within 2 years of a 10-K, how many
+that 10-K's score put in the riskiest 10% (the formal test). **70%** = the *last* score before each bankruptcy (closer to the event, so higher).
 
 ---
 
@@ -54,21 +54,21 @@ that 10-K's score put in the riskiest 10% (the formal test). **69%** = the *last
 > I'd want a model tested: point-in-time (only data public on each filing date), walk-forward (each year's model trained only on
 > earlier outcomes), and with dead companies kept in.
 >
-> **Results (test years 2016-2023, ~25,000 company-years, 539 bankruptcies within 2 years of a 10-K):**
-> - Ranking accuracy (AUC): 0.85, vs 0.71 for Altman Z, 0.72 Ohlson O, 0.74 Zmijewski on the same rows.
-> - The riskiest 10% of filers contained 52% of later bankruptcies (Altman Z's riskiest 10%: 13%).
-> - At the last score before the filing, 327 of 475 bankruptcies since 2017 (69%) were in the riskiest 10%.
-> - Fresh 10-Q numbers (trailing twelve months) help, most when the last 10-K is old: AUC 0.85 → 0.86 when the 10-K is 8+ months old, and 317 vs 276 of 464 later-bankrupt companies flagged.
+> **Results (test years 2016-2023, ~25,000 company-years, 526 bankruptcies within 2 years of a 10-K):**
+> - Ranking accuracy (AUC): 0.86, vs 0.71 for Altman Z, 0.72 Ohlson O, 0.74 Zmijewski on the same rows.
+> - The riskiest 10% of filers contained 55% of later bankruptcies (Altman Z's riskiest 10%: 13%).
+> - At the last score before the filing, 325 of 467 bankruptcies since 2017 (70%) were in the riskiest 10%.
+> - Fresh 10-Q numbers (trailing twelve months) help, most when the last 10-K is old: AUC 0.85 → 0.87 when the 10-K is 8+ months old, and 313 vs 276 of 457 later-bankrupt companies flagged.
 >
 > **What didn't work:**
 > - Fraud. Using SEC enforcement cases (AAERs) as labels, the best model got AUC 0.63 in real time (Beneish M-Score: 0.58).
 >   The SEC takes a median of ~6 years to announce a case, so there's little to learn from. I don't publish a fraud score.
 > - Banks and insurers aren't scored (balance sheets don't fit these models). SVB is on the site as a "where scores fail" case.
-> - Adding trend and industry features didn't help (AUC 0.849 either way).
+> - Adding trend and industry features didn't help (AUC 0.856 either way).
 >
 > **Biggest data lesson:** SEC's 8-K item tags are sometimes wrong. A healthy company's note exchange was tagged as a bankruptcy
-> filing, so I read the text of all 2,139 bankruptcy-tagged 8-Ks since 2009: 17 weren't about bankruptcy (Duke Energy in 2011,
-> for one). Removing them and retraining barely moved the AUC (0.847 to 0.849).
+> filing, so I ran a text check on all 2,139 bankruptcy-tagged 8-Ks since 2009: 18 weren't about bankruptcy (Duke Energy in 2011,
+> for one), and in 37 more only a subsidiary had filed, not the listed company. Fixing the subsidiary cases moved the AUC from 0.849 to 0.856.
 >
 > Every company has a page with the score and a breakdown of what drives it, and there's a list of every recent bankruptcy
 > with what the model said before (misses included): [link to receipts page]
@@ -83,7 +83,7 @@ It usually gets a kinder reception, but it's your call.
 
 ## 3. r/dataisbeautiful (image post: `docs/marketing/oc-bankruptcy-deciles.png`)
 
-**Title:** [OC] Where a bankruptcy-risk model ranked 475 US companies before they went bankrupt (2017-2026)
+**Title:** [OC] Where a bankruptcy-risk model ranked 467 US companies before they went bankrupt (2017-2026)
 
 **Required first comment (source + tool):**
 > **Data:** SEC EDGAR: XBRL financial data from 10-K and 10-Q filings, and 8-K Item 1.03 filings for bankruptcies.
@@ -91,7 +91,7 @@ It usually gets a kinder reception, but it's your call.
 >
 > Each bar is the share of bankrupt companies whose last risk score (within 13 months before the filing) fell in that tenth of
 > all filings made in the 365 days up to it (never later ones). If the score were random, every bar would be 10%. The model is walk-forward: each year's model
-> only learned from bankruptcies known before that year. 101 more bankrupt companies had no score in the 13 months before (mostly
+> only learned from bankruptcies known before that year. 97 more bankrupt companies had no score in the 13 months before (mostly
 > banks and insurers, which aren't scored, or companies without XBRL data).
 >
 > Interactive version, with every company listed: [link to receipts page]
@@ -115,7 +115,7 @@ It usually gets a kinder reception, but it's your call.
 > material weaknesses) and 8-K events. Each company page explains its score by swapping groups of inputs for typical values and
 > measuring the change.
 >
-> Track record (2016-2023 test years): AUC 0.85 vs 0.71 for the Altman Z-Score. The Receipts page lists every bankruptcy in the
+> Track record (2016-2023 test years): AUC 0.86 vs 0.71 for the Altman Z-Score. The Receipts page lists every bankruptcy in the
 > last 12 months and what the model said before; 29 of 41 were already in the riskiest 10%. What didn't work is on the site too:
 > fraud prediction (AUC 0.63) wasn't good enough to publish. A separate restatement model ranks companies that later admit
 > accounting errors (8-K Item 4.02) at AUC 0.74, vs 0.52 for the Beneish M-Score.
@@ -133,8 +133,8 @@ It usually gets a kinder reception, but it's your call.
   trained only on outcomes known before that year. Percentiles compare each score only with scores filed in the 365 days before it.
   (An earlier version ranked within the calendar year, which peeked at later filings; fixing it moved scores ~2 points on average
   and changed the headline by about a point.)
-- **"69% sounds too good."** It's the *last* score before the filing, often a few weeks before, when trouble is visible.
-  The stricter test (bankruptcy within 2 years of each 10-K) is 52% in the riskiest 10%. Most companies in the riskiest 10%
+- **"70% sounds too good."** It's the *last* score before the filing, often a few weeks before, when trouble is visible.
+  The stricter test (bankruptcy within 2 years of each 10-K) is 55% in the riskiest 10%. Most companies in the riskiest 10%
   do *not* go bankrupt: it's a ranking, not a prediction for any one company.
 - **"Can I trade on this?"** It's research, not investment advice. The stock-outcome test is on the Track record page;
   distressed stocks are hard to short and often delisted.

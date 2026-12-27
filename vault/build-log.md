@@ -206,3 +206,16 @@ One entry per session, newest at the bottom. Each entry must be enough to resume
 - **Bugs:** GitHub Pages doesn't redirect after a repo transfer (fixed with redirect repo). New orgs block OAuth apps until approved.
 - **Results:** Reddit posts got almost no reach (scores 0 and 1, no outside comments): new-account filter.
 - **Next:** Show HN (Mahir makes an HN account, approves text); teacher review; mentor reply; GoatCounter public dashboard.
+
+## 2026-12-18 to 2026-12-27: Push access, public stats, check-up
+- **Did:** fixed push access from this Mac (new token, one saved login per repo). GoatCounter dashboard public, link on the About page. Show HN title cut to 76 characters. Check-up: weekly runs of Dec 6, 14, 18 and 20 all passed; read the latest Item 1.03 8-K for the 7 newest Receipts companies (Optimum, Kartoon Studios, LiveWire, Dermata, Car-Mart, ESS Tech, Mercer): six are real; Kartoon Studios is not (see the next entry).
+- **Found:** the share of bankruptcies in the riskiest 10% moved from 52% (paper) to 54% (live), on the same 25,195 company-years and 539 bankruptcies, AUC still 0.849. That is about 10 companies crossing the cutoff. Likely cause is weekly retraining on refreshed data (not proven). Track record page and paper now say so.
+- **Results:** Show HN blocked for new accounts. Launch-kit numbers refreshed (7,703 companies, Receipts 29/41).
+- **Next:** Show HN mid-January; new GitHub token before 2027-01-17.
+
+## 2026-12-27: Whose bankruptcy is it? (label fix 2)
+- **Found:** Receipts listed Kartoon Studios as bankrupt, but its 8-K says only its subsidiary WOW Unlimited Media filed. Text search over 2,071 bankruptcy 8-Ks since 2009, suspects read by hand: 39 filings from 23 companies weren't the registrant's own bankruptcy (one of the 39 was a mis-tagged employment agreement).
+- **Did:** `data/reference/bk_subsidiary.json` (reviewed list with reasons), an automatic "parent says it didn't file" rule in `verify_bk.py`, a GitHub warning for unclear new filings, 4 new tests (49 total).
+- **Effect (same November data, corrected labels):** bankrupt companies 1,134 -> 1,117; test bankruptcies 539 -> 526; AUC 0.849 -> 0.856; riskiest 10% 52% -> 55%; since 2017 325 of 467 (70%); 10-Qs warn 313 vs 276 of 457; stocks -11.1% vs +2.5%. Paper, PDF, README, launch kit and chart updated. Fraud and bank results left at the November snapshot (not affected by these labels).
+- **Limits:** a text search can miss cases; a few filings couldn't be downloaded and stay counted.
+- **Next:** Show HN mid-January; new GitHub token before 2027-01-17.
