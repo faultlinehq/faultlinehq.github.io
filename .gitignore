@@ -27,3 +27,8 @@ vault/.obsidian/
 data/processed/*
 !data/processed/.gitkeep
 site/
+
+# Private notes: kept on this Mac only
+CLAUDE.md
+docs/marketing/launch-kit.md
+vault/marketing-plan.md

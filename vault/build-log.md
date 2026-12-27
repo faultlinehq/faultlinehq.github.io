@@ -227,3 +227,9 @@ One entry per session, newest at the bottom. Each entry must be enough to resume
 - **Corrected claim:** the fraud model is no better than Beneish on the same companies (0.56 vs 0.58). The old "0.63 vs 0.58" compared different companies.
 - **State:** 58 tests pass. Reviewed by Mahir, committed to main, published through the "Weekly update" workflow (fresh SEC data, so live numbers can differ slightly from the paper).
 - **Next:** `docs/marketing/launch-kit.md` still quotes the old numbers: update it before posting. Still open: the late-2015 search gap, private files on GitHub.
+
+## 2026-12-27 (evening): Launch numbers updated, private notes out of the repo
+- **Did:** launch kit and marketing plan updated to the corrected numbers, checked against `vault/research/results.md` and the live site. Both files and `CLAUDE.md` are no longer tracked in the public repo; they stay on Mahir's Mac (`.gitignore`).
+- **Decision:** no history rewrite, so old versions are still visible in the git history.
+- **State:** 58 tests pass. No code changed.
+- **Next:** run "Weekly update" so the Bed Bath & Beyond wording fix goes live. Still open: the late-2015 search gap; Show HN mid-January (Mahir writes it himself).

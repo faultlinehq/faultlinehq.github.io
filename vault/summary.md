@@ -319,3 +319,8 @@ Next session ideas:
 - Updated the README, paper, PDF, charts and case studies on the Mac.
 - Fraud model is no better than Beneish on the same companies. The text now says so.
 - Mahir reviewed it, then it went to GitHub and the live site.
+
+## Launch notes (Dec 27, evening)
+- Updated the launch posts and marketing plan to the corrected numbers.
+- Took three private notes files out of the public repo. They are still on the Mac.
+- Old versions can still be seen in the GitHub history.
